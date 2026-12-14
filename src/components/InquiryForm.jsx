@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Info, ArrowRight, Lock } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Lock } from 'lucide-react';
 import { submitInquiry } from '../services/inquirySubmission';
 import { useToast } from '../context/ToastContext';
 
@@ -151,7 +151,7 @@ export default function InquiryForm({ preselectedService }) {
             onChange={handleChange}
             onBlur={handleBlur}
             className={inputClass('fullName')}
-            placeholder="John Doe"
+            placeholder="Enter your full name"
             autoComplete="name"
           />
         </Field>
@@ -164,7 +164,7 @@ export default function InquiryForm({ preselectedService }) {
             onChange={handleChange}
             onBlur={handleBlur}
             className={inputClass('company')}
-            placeholder="Acme Corporation Ltd."
+            placeholder="Enter your organization name"
             autoComplete="organization"
           />
         </Field>
@@ -180,7 +180,7 @@ export default function InquiryForm({ preselectedService }) {
             onChange={handleChange}
             onBlur={handleBlur}
             className={inputClass('email')}
-            placeholder="official@company.com"
+            placeholder="Enter your official email address"
             autoComplete="email"
           />
         </Field>
@@ -193,7 +193,7 @@ export default function InquiryForm({ preselectedService }) {
             onChange={handleChange}
             onBlur={handleBlur}
             className={inputClass('phone')}
-            placeholder="+1 (555) 000-0000"
+            placeholder="Enter your contact number"
             autoComplete="tel"
           />
         </Field>
@@ -209,7 +209,7 @@ export default function InquiryForm({ preselectedService }) {
             onBlur={handleBlur}
             className={`${inputClass('industry')} cursor-pointer`}
           >
-            <option value="">Select industry sector</option>
+            <option value="">Select your industry</option>
             {industryOptions.map((o) => (
               <option key={o} value={o}>{o}</option>
             ))}
@@ -224,7 +224,7 @@ export default function InquiryForm({ preselectedService }) {
             onBlur={handleBlur}
             className={`${inputClass('service')} cursor-pointer`}
           >
-            <option value="">Select advisory service</option>
+            <option value="">Select the advisory service you need</option>
             {serviceOptions.map((o) => (
               <option key={o} value={o}>{o}</option>
             ))}
@@ -240,7 +240,7 @@ export default function InquiryForm({ preselectedService }) {
           onChange={handleChange}
           onBlur={handleBlur}
           className={`${inputClass('description')} min-h-[120px] resize-y`}
-          placeholder="Please describe the context, timeline, and key areas of inquiry..."
+          placeholder="Briefly describe your requirements, key concerns, and objectives..."
         />
       </Field>
 
@@ -253,7 +253,7 @@ export default function InquiryForm({ preselectedService }) {
           onBlur={handleBlur}
           className={`${inputClass('contactMethod')} cursor-pointer`}
         >
-          <option value="">Select preferred method</option>
+          <option value="">Choose your preferred contact method</option>
           {contactMethods.map((o) => (
             <option key={o} value={o}>{o}</option>
           ))}
@@ -330,10 +330,7 @@ export default function InquiryForm({ preselectedService }) {
             <span>Transmitting Inquiry…</span>
           </>
         ) : (
-          <>
-            <span>Submit Confidential Inquiry</span>
-            <ArrowRight size={15} />
-          </>
+          <span>Submit</span>
         )}
       </button>
 
