@@ -54,7 +54,7 @@ function Toast({ id, message, type, duration }) {
       animate={{ opacity: 1, x: 0,  scale: 1    }}
       exit={{    opacity: 0, x: 80, scale: 0.95 }}
       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-      className={`relative w-80 rounded-2xl border shadow-xl overflow-hidden ${style.bg} ${style.ring}`}
+      className={`relative w-full sm:w-80 rounded-2xl border shadow-xl overflow-hidden ${style.bg} ${style.ring}`}
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       {/* Progress bar */}
@@ -73,9 +73,10 @@ function Toast({ id, message, type, duration }) {
         </p>
         <button
           onClick={() => removeToast(id)}
-          className="flex-shrink-0 p-1 rounded-lg text-slate-400 hover:text-[#071A3D] hover:bg-slate-100 transition-colors mt-0.5"
+          aria-label="Dismiss notification"
+          className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-[#071A3D] hover:bg-slate-100 transition-colors -mt-1 -mr-1"
         >
-          <X size={14} />
+          <X size={15} />
         </button>
       </div>
     </motion.div>
@@ -87,7 +88,7 @@ export default function ToastContainer() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-[99999] flex flex-col gap-3 items-end pointer-events-none"
+      className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-6 z-[99999] flex flex-col gap-3 items-stretch sm:items-end pointer-events-none pb-[env(safe-area-inset-bottom)]"
       aria-live="polite"
       aria-label="Notifications"
     >
