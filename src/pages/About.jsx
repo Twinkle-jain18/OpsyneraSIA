@@ -35,7 +35,7 @@ const coreValues = [
 
 export default function About() {
   return (
-    <main className="bg-transparent">
+    <main className="bg-transparent overflow-x-clip">
       <PageHero
         eyebrow="Who We Are"
         heading="About Opsynera"
@@ -103,7 +103,7 @@ export default function About() {
             className="lg:col-span-5 flex items-center justify-center"
           >
             <div
-              className="w-full rounded-2xl overflow-hidden"
+              className="w-full max-w-[280px] sm:max-w-[360px] lg:max-w-none mx-auto rounded-2xl overflow-hidden"
               style={{ aspectRatio: '1 / 1' }}
             >
               <img
@@ -130,7 +130,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center items-stretch gap-5 sm:gap-6">
             {coreValues.map((val, i) => {
               const Icon = val.Icon;
               return (
@@ -140,7 +140,7 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                   viewport={{ once: true }}
-                  className="card-hover bg-white border border-slate-200/90 rounded-2xl p-7 shadow-xs hover:border-[#C49A6C]"
+                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#C49A6C]"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#071A3D] flex items-center justify-center mb-5 shadow-xs">
                     <Icon size={22} className="text-[#C49A6C]" strokeWidth={2} />
