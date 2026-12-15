@@ -77,7 +77,7 @@ export default function AdminLogin({ onSuccess, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+      className="fixed inset-0 h-[100dvh] z-[9999] flex items-center justify-center p-4 overflow-y-auto"
       style={{ background: 'rgba(7,26,61,0.88)', backdropFilter: 'blur(10px)' }}
     >
       <motion.div
@@ -85,29 +85,30 @@ export default function AdminLogin({ onSuccess, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 20 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[calc(100dvh-2rem)] flex flex-col my-auto"
       >
         {/* Header — unchanged */}
-        <div className="bg-[#071A3D] px-7 py-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#C49A6C]/20 border border-[#C49A6C]/30 flex items-center justify-center">
+        <div className="bg-[#071A3D] px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between flex-shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-[#C49A6C]/20 border border-[#C49A6C]/30 flex items-center justify-center flex-shrink-0">
               <Shield size={20} className="text-[#C49A6C]" />
             </div>
-            <div>
-              <p className="text-[10px] font-black tracking-[0.25em] text-[#C49A6C] uppercase leading-none">Restricted Access</p>
-              <h2 className="text-white font-bold text-base tracking-wide">Admin Portal</h2>
+            <div className="min-w-0">
+              <p className="text-[10px] font-black tracking-[0.22em] sm:tracking-[0.25em] text-[#C49A6C] uppercase leading-none">Restricted Access</p>
+              <h2 className="text-white font-bold text-base tracking-wide truncate mt-1">Admin Portal</h2>
             </div>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <button type="button" onClick={onClose} aria-label="Close" className="w-10 h-10 -mr-1.5 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors flex-shrink-0">
             <X size={16} className="text-white" />
           </button>
         </div>
 
         {/* ── LOGIN VIEW ── */}
+        <div className="overflow-y-auto">
         <form
           onSubmit={handleSubmit}
           autoComplete="off"
-          className="px-7 py-7 space-y-5"
+          className="px-5 sm:px-7 py-6 sm:py-7 space-y-5"
         >
               {/* Lock notice */}
               {locked && (
@@ -143,7 +144,7 @@ export default function AdminLogin({ onSuccess, onClose }) {
                   autoComplete="off"
                   disabled={locked || loading}
                   placeholder="Enter admin email"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-[#071A3D] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] transition-all disabled:opacity-50"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-[#071A3D] text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] transition-all disabled:opacity-50"
                 />
               </div>
 
@@ -158,12 +159,13 @@ export default function AdminLogin({ onSuccess, onClose }) {
                     autoComplete="new-password"
                     disabled={locked || loading}
                     placeholder="Enter password"
-                    className="w-full px-4 py-3 pr-12 rounded-xl border border-slate-200 bg-slate-50 text-[#071A3D] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] transition-all disabled:opacity-50"
+                    className="w-full px-4 py-3 pr-12 rounded-xl border border-slate-200 bg-slate-50 text-[#071A3D] text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] transition-all disabled:opacity-50"
                   />
                   <button
                     type="button"
+                    aria-label={showPwd ? 'Hide password' : 'Show password'}
                     onClick={() => setShowPwd(!showPwd)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-[#071A3D] transition-colors"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-[#071A3D] transition-colors"
                   >
                     {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -184,6 +186,7 @@ export default function AdminLogin({ onSuccess, onClose }) {
               </button>
               <p className="text-center text-[10px] text-slate-400">Restricted access only. Unauthorised attempts are logged.</p>
         </form>
+        </div>
       </motion.div>
     </div>
   );
