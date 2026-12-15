@@ -130,7 +130,7 @@ export default function InquiryForm({ preselectedService }) {
   };
 
   const inputClass = (name) =>
-    `w-full px-4 py-3 text-sm text-[#071A3D] bg-white rounded-xl border transition-all duration-200 outline-none focus:ring-2 ${
+    `w-full px-4 py-3 text-base sm:text-sm text-[#071A3D] bg-white rounded-xl border transition-all duration-200 outline-none focus:ring-2 ${
       touched[name] && errors[name]
         ? 'border-red-400 focus:ring-red-200 bg-red-50/30'
         : 'border-slate-200 focus:border-[#071A3D] focus:ring-[#C49A6C]/30'
@@ -262,7 +262,7 @@ export default function InquiryForm({ preselectedService }) {
 
       {/* Privacy checkbox */}
       <div className="bg-[#F5F7FA] border border-slate-200/90 rounded-xl p-4">
-        <div className="flex items-start gap-3">
+        <label htmlFor="privacyAck" className="flex items-start gap-3 cursor-pointer select-none min-h-[44px]">
           <input
             id="privacyAck"
             name="privacyAck"
@@ -270,15 +270,21 @@ export default function InquiryForm({ preselectedService }) {
             checked={form.privacyAck}
             onChange={handleChange}
             onBlur={handleBlur}
-            className="w-4 h-4 rounded mt-1 accent-[#C49A6C] cursor-pointer"
+            className="w-5 h-5 rounded mt-0.5 accent-[#C49A6C] cursor-pointer flex-shrink-0"
           />
-          <label htmlFor="privacyAck" className="text-xs text-slate-600 leading-relaxed cursor-pointer select-none">
+          <span className="text-xs text-slate-600 leading-relaxed">
             I confirm that this inquiry is made on behalf of an eligible entity and consent to Opsynera handling this information in strict accordance with the{' '}
-            <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#071A3D] font-bold underline hover:text-[#C49A6C]">
+            <Link
+              to="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-[#071A3D] font-bold underline hover:text-[#C49A6C]"
+            >
               Privacy &amp; Confidentiality Notice
             </Link>.
-          </label>
-        </div>
+          </span>
+        </label>
         {touched.privacyAck && errors.privacyAck && (
           <p role="alert" className="flex items-center gap-1 text-xs text-red-500 mt-2 ml-7">
             <AlertCircle size={12} />
