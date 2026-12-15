@@ -20,6 +20,7 @@ import {
 import { useSiteData } from '../context/SiteDataContext';
 import ServiceCard from '../components/ServiceCard';
 import RotatingGlobe from '../components/RotatingGlobe';
+import HorizontalScrollRow from '../components/HorizontalScrollRow';
 
 const trustIndicators = [
   {
@@ -97,12 +98,12 @@ const methodologySteps = [
 export default function Home() {
   const { services, industries } = useSiteData();
   return (
-    <main className="bg-transparent overflow-hidden">
+    <main className="bg-transparent overflow-x-clip">
 
       {/* ── 1. HERO SECTION ───────────────────────────────── */}
-      <section className="relative pt-[68px] lg:pt-[76px] pb-8 lg:pb-10 bg-transparent overflow-hidden">
+      <section className="relative pt-[78px] sm:pt-[84px] lg:pt-[76px] pb-8 lg:pb-10 bg-transparent overflow-x-clip">
         <div className="site-container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center min-h-[520px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-4 items-center lg:min-h-[520px]">
             
             {/* Left Column: Headline & CTAs */}
             <div className="lg:col-span-7 flex flex-col justify-center">
@@ -125,7 +126,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 }}
-                className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[58px] font-extrabold text-[#071A3D] leading-[1.12] tracking-tight mb-5"
+                className="text-[32px] sm:text-5xl lg:text-[54px] xl:text-[58px] font-extrabold text-[#071A3D] leading-[1.12] tracking-tight mb-5"
               >
                 Security Consultancy for{' '}
                 <span className="text-[#C49A6C] inline-block">Better Decisions</span>
@@ -136,7 +137,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.16 }}
-                className="text-[15px] sm:text-[16px] text-[#17233D]/80 leading-relaxed max-w-xl mb-8"
+                className="text-[15px] sm:text-[16px] text-[#17233D]/80 leading-relaxed max-w-xl mb-7 sm:mb-8"
               >
                 Opsynera helps organisations assess risks, identify gaps, and plan practical security measures with confidence — from security reviews and audits to TVRA, protection planning, training, and advisory support.
               </motion.p>
@@ -146,12 +147,12 @@ export default function Home() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-3.5 mb-10"
+                className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8 sm:mb-10"
               >
-                <Link to="/contact" className="btn-gold px-6 py-3 text-sm">
+                <Link to="/contact" className="btn-gold px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm">
                   Book a Consultation <ArrowRight size={15} />
                 </Link>
-                <Link to="/services" className="text-sm font-bold text-[#071A3D] hover:text-[#C49A6C] transition-colors ml-2 flex items-center gap-1">
+                <Link to="/services" className="text-xs sm:text-sm font-bold text-[#071A3D] hover:text-[#C49A6C] transition-colors inline-flex items-center gap-1 min-h-[44px] px-1">
                   Explore Services <ChevronRight size={15} />
                 </Link>
               </motion.div>
@@ -161,7 +162,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.32 }}
-                className="pt-6 border-t border-slate-100 flex flex-wrap items-center gap-4 sm:gap-6"
+                className="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6"
               >
                 {trustIndicators.map((item, idx) => (
                   <div key={item.title} className="flex items-center gap-3">
@@ -186,12 +187,12 @@ export default function Home() {
             </div>
 
             {/* Right Column: 3D Rotating Earth Globe (Package Component) */}
-            <div className="lg:col-span-5 relative flex items-center justify-center mt-4 lg:mt-0">
+            <div className="lg:col-span-5 relative flex items-center justify-center mt-2 lg:mt-0">
               <motion.div
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.15 }}
-                className="relative w-full max-w-[480px] lg:max-w-[520px] aspect-square flex items-center justify-center z-10"
+                className="relative w-full max-w-[290px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[520px] aspect-square flex items-center justify-center z-10"
               >
                 <RotatingGlobe />
               </motion.div>
@@ -204,7 +205,7 @@ export default function Home() {
 
       {/* ── 2. KEY SERVICES SHOWCASE PANEL ────────────────── */}
       <section className="relative site-container pb-8 lg:pb-10">
-        <div className="bg-[#071A3D] rounded-xl sm:rounded-2xl shadow-[0_12px_36px_rgba(7,26,61,0.2)] py-3.5 px-5 sm:py-4 sm:px-6 lg:py-4 lg:px-7 border-t-2 border-[#C49A6C]/50">
+        <div className="bg-[#071A3D] rounded-xl sm:rounded-2xl shadow-[0_12px_36px_rgba(7,26,61,0.2)] py-4 px-4 sm:py-4 sm:px-6 lg:py-4 lg:px-7 border-t-2 border-[#C49A6C]/50">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
             
             {/* Left Header Portion */}
@@ -229,7 +230,7 @@ export default function Home() {
                     onClick={() => {
                       window.dispatchEvent(new CustomEvent('hash-nav', { detail: { id: service.slug } }));
                     }}
-                    className={`group flex flex-col items-center text-center py-1.5 px-1.5 rounded-lg transition-all duration-200 hover:bg-white/5 relative ${
+                    className={`group flex flex-col items-center justify-center text-center py-2.5 px-2 min-h-[76px] rounded-lg transition-all duration-200 hover:bg-white/5 active:bg-white/10 relative ${
                       idx < keyServicesNav.length - 1 ? 'xl:border-r xl:border-slate-700/40' : ''
                     }`}
                   >
@@ -286,13 +287,13 @@ export default function Home() {
               Our Core Values
             </h3>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
+            <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-4">
               {coreValues.map((val) => {
                 const Icon = val.Icon;
                 return (
                   <div
                     key={val.name}
-                    className="flex flex-col items-center text-center p-3 rounded-xl border border-slate-100 bg-[#F5F7FA] hover:bg-white hover:border-[#C49A6C] transition-all duration-200 shadow-sm"
+                    className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-4rem)/5)] flex flex-col items-center text-center p-3 rounded-xl border border-slate-100 bg-[#F5F7FA] hover:bg-white hover:border-[#C49A6C] transition-all duration-200 shadow-sm"
                   >
                     <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center mb-3 shadow-xs">
                       <Icon size={20} className="text-[#C49A6C]" strokeWidth={2} />
@@ -338,9 +339,14 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-5 lg:gap-6">
             {services.map((service, i) => (
-              <ServiceCard key={service.id} service={service} index={i} />
+              <div
+                key={service.id}
+                className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3rem)/3)] flex"
+              >
+                <ServiceCard service={service} index={i} />
+              </div>
             ))}
           </div>
 
@@ -349,8 +355,8 @@ export default function Home() {
 
 
       {/* ── 5. ENGAGEMENT METHODOLOGY ─────────────────────── */}
-      <section className="site-container py-12 lg:py-16">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+      <section className="site-container py-8 sm:py-10 lg:py-12">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-7">
           <div className="flex items-center justify-center gap-2 mb-2">
             <span className="w-7 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
             <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#071A3D] uppercase">
@@ -358,45 +364,45 @@ export default function Home() {
             </span>
             <span className="w-7 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#071A3D] tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#071A3D] tracking-tight mb-2.5 sm:mb-3">
             A Structured Approach to Every Engagement
           </h2>
-          <p className="text-slate-600 text-sm">
+          <p className="text-slate-600 text-xs sm:text-sm">
             We follow a transparent, five-phase protocol to guarantee analytical integrity and actionable results.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <HorizontalScrollRow variant="light" ariaLabel="Engagement Methodology Phases">
           {methodologySteps.map((step, idx) => (
             <motion.div
               key={step.number}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
               viewport={{ once: true }}
-              className="bg-white border border-slate-200 rounded-xl p-5 hover:border-[#C49A6C] hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
+              className="flex-shrink-0 snap-start w-[200px] sm:w-[225px] lg:w-[235px] bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 hover:border-[#C49A6C] hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
             >
               <div>
-                <span className="text-xs font-black tracking-widest text-[#C49A6C] uppercase block mb-3">
+                <span className="text-[10px] sm:text-[11px] font-black tracking-widest text-[#C49A6C] uppercase block mb-1.5 sm:mb-2">
                   Phase {step.number}
                 </span>
-                <h4 className="text-sm font-bold text-[#071A3D] mb-2 leading-snug group-hover:text-[#1676C5] transition-colors">
+                <h4 className="text-xs sm:text-sm font-bold text-[#071A3D] mb-1 sm:mb-1.5 leading-snug group-hover:text-[#1676C5] transition-colors">
                   {step.title}
                 </h4>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                   {step.desc}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400 group-hover:text-[#071A3D] transition-colors">
+              <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-slate-400 group-hover:text-[#071A3D] transition-colors">
                 <span>Step {idx + 1} of 5</span>
                 <ChevronRight size={13} className="text-[#C49A6C]" />
               </div>
             </motion.div>
           ))}
-        </div>
+        </HorizontalScrollRow>
 
-        <div className="text-center mt-10">
-          <Link to="/services" className="btn-pill-outline text-xs px-6 py-2.5">
+        <div className="text-center mt-5 sm:mt-6">
+          <Link to="/services" className="btn-pill-outline text-xs px-5 py-2 w-full sm:w-auto">
             Explore Full Engagement Protocol →
           </Link>
         </div>
@@ -404,74 +410,71 @@ export default function Home() {
 
 
       {/* ── 6. INDUSTRIES SERVED & CONFIDENTIAL ENGAGEMENT ──────────────────── */}
-      <section className="relative z-10 bg-[#071A3D] text-white py-12 lg:py-16 overflow-hidden">
+      <section className="relative z-10 bg-[#071A3D] text-white py-8 sm:py-10 lg:py-12 overflow-hidden">
         <div className="site-container relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-7 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
-                <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#C49A6C] uppercase">
-                  Sectors We Serve
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Tailored Advisory for Every Industry
-              </h2>
+          <div className="mb-5 sm:mb-6">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="w-7 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
+              <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#C49A6C] uppercase">
+                Sectors We Serve
+              </span>
             </div>
-            <Link to="/industries" className="text-xs font-bold text-[#C49A6C] hover:underline flex items-center gap-1.5">
-              View All 5 Industry Sectors <ArrowRight size={14} />
-            </Link>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+              Tailored Advisory for Every Industry
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {industries.slice(0, 3).map((ind) => (
+          <HorizontalScrollRow variant="dark" ariaLabel="Industries We Serve" className="mb-6">
+            {industries.map((ind) => (
               <Link
                 key={ind.id}
                 to={`/industries#${ind.id}`}
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent('hash-nav', { detail: { id: ind.id } }));
                 }}
-                className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-[#C49A6C]/50 transition-all duration-200 block group"
+                className="flex-shrink-0 snap-start w-[205px] sm:w-[250px] lg:w-[290px] bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 hover:bg-white/10 hover:border-[#C49A6C]/50 transition-all duration-200 flex flex-col justify-between group"
               >
-                <div className="text-2xl font-black text-[#C49A6C] mb-3">
-                  {ind.number}
+                <div>
+                  <div className="text-base sm:text-lg font-black text-[#C49A6C] mb-1.5">
+                    {ind.number}
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-bold text-white mb-1 leading-snug group-hover:text-[#C49A6C] transition-colors">
+                    {ind.title}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed mb-3 line-clamp-3">
+                    {ind.description}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-white mb-2 group-hover:text-[#C49A6C] transition-colors">
-                  {ind.title}
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                  {ind.description}
-                </p>
-                <span className="text-[11px] font-bold text-[#C49A6C] group-hover:underline inline-flex items-center gap-1">
-                  Read Industry Focus <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                <span className="text-[10.5px] sm:text-[11px] font-bold text-[#C49A6C] group-hover:underline inline-flex items-center gap-1 mt-auto">
+                  Read Industry Focus <ArrowRight size={12} className="transition-transform group-hover:translate-x-1 flex-shrink-0" />
                 </span>
               </Link>
             ))}
-          </div>
+          </HorizontalScrollRow>
 
           {/* Integrated Confidential Engagement CTA */}
-          <div className="pt-10 border-t border-white/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="pt-6 sm:pt-7 border-t border-white/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 mb-2.5">
+              <div className="flex items-center gap-2 mb-2">
                 <span className="w-6 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
                 <span className="text-[10.5px] font-extrabold tracking-[0.2em] text-[#C49A6C] uppercase">
                   Confidential Engagement
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-3 tracking-tight">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-2 tracking-tight">
                 Need Greater Clarity on a Business Concern?
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-4">
+              <p className="text-xs sm:text-base text-slate-300 leading-relaxed max-w-xl mb-3">
                 Share your requirements with Opsynera and explore how structured intelligence advisory may support your critical decision-making.
               </p>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <ShieldCheck size={15} className="text-[#C49A6C]" />
+              <div className="flex items-start sm:items-center gap-2 text-xs text-slate-400">
+                <ShieldCheck size={15} className="text-[#C49A6C] flex-shrink-0 mt-0.5 sm:mt-0" />
                 <span>All inquiries are held in strict legal and commercial confidentiality.</span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 flex-shrink-0">
-              <Link to="/contact" className="btn-gold px-7 py-3 text-sm">
+            <div className="flex flex-wrap items-center gap-3.5 flex-shrink-0 w-full lg:w-auto">
+              <Link to="/contact" className="btn-gold px-6 py-2.5 text-sm w-full sm:w-auto">
                 Book a Consultation <ArrowRight size={15} />
               </Link>
             </div>

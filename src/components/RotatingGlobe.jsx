@@ -20,7 +20,7 @@ export default function RotatingGlobe() {
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 2));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping       = THREE.ACESFilmicToneMapping;
@@ -176,15 +176,35 @@ export default function RotatingGlobe() {
       targetRotX += (e.clientY - prevMouse.y) * 0.003;
       prevMouse = { x: e.clientX, y: e.clientY };
     };
+    let touchStart = { x: 0, y: 0 };
+    let touchGesture = null; // 'horizontal' | 'vertical' | null
     const onMouseUp    = () => { isDragging = false; };
-    const onTouchStart = (e) => { if (e.touches.length === 1) { isDragging = true; prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY }; } };
+    const onTouchStart = (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        touchGesture = null;
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        prevMouse = { ...touchStart };
+      }
+    };
     const onTouchMove  = (e) => {
       if (!isDragging || e.touches.length !== 1) return;
-      targetRotY += (e.touches[0].clientX - prevMouse.x) * 0.006;
-      targetRotX += (e.touches[0].clientY - prevMouse.y) * 0.004;
-      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      const t = e.touches[0];
+      if (!touchGesture) {
+        const dxTotal = Math.abs(t.clientX - touchStart.x);
+        const dyTotal = Math.abs(t.clientY - touchStart.y);
+        if (dxTotal + dyTotal < 6) return;
+        touchGesture = dyTotal > dxTotal ? 'vertical' : 'horizontal';
+      }
+      if (touchGesture === 'vertical') return;
+      targetRotY += (t.clientX - prevMouse.x) * 0.006;
+      targetRotX += (t.clientY - prevMouse.y) * 0.004;
+      prevMouse = { x: t.clientX, y: t.clientY };
     };
-    const onTouchEnd   = () => { isDragging = false; };
+    const onTouchEnd   = () => {
+      isDragging = false;
+      touchGesture = null;
+    };
 
     container.addEventListener('mousedown',  onMouseDown);
     window.addEventListener('mousemove',     onMouseMove);
@@ -197,17 +217,27 @@ export default function RotatingGlobe() {
       if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
+      if (w <= 0 || h <= 0) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(onResize)
+      : null;
+    resizeObserver?.observe(container);
     window.addEventListener('resize', onResize);
 
     // ── Animation Loop ─────────────────────────────────────────────
-    let animId;
+    let animId = null;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (!isVisible) {
+        animId = null;
+        return;
+      }
       animId = requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
 
@@ -222,10 +252,34 @@ export default function RotatingGlobe() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startLoop = () => {
+      if (!animId) animate();
+    };
+    const stopLoop = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    };
+
+    const visibilityObserver = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(
+          ([entry]) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) startLoop();
+            else stopLoop();
+          },
+          { threshold: 0.01 }
+        )
+      : null;
+    visibilityObserver?.observe(container);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(animId);
+      stopLoop();
+      visibilityObserver?.disconnect();
+      resizeObserver?.disconnect();
       window.removeEventListener('resize',     onResize);
       container.removeEventListener('mousedown',  onMouseDown);
       window.removeEventListener('mousemove',     onMouseMove);
@@ -239,9 +293,9 @@ export default function RotatingGlobe() {
   }, []);
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center select-none cursor-grab active:cursor-grabbing">
+    <div className="relative w-full h-full flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing">
       {/* Three.js Canvas Container */}
-      <div ref={containerRef} className="w-full h-full absolute inset-0 z-10" />
+      <div ref={containerRef} className="w-full h-full absolute inset-0 z-10 touch-pan-y" />
     </div>
   );
 }

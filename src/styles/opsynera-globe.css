@@ -3,8 +3,9 @@
   isolation: isolate;
   width: 100%;
   min-width: 0;
-  height: 540px;
+  height: var(--globe-height, 540px);
   overflow: hidden;
+  touch-action: pan-y;
   background: #fff;
 }
 
@@ -71,12 +72,12 @@
 
 @media (max-width: 768px) {
   .opsynera-globe {
-    height: 380px;
+    height: 360px;
   }
 }
 
 @media (max-width: 480px) {
   .opsynera-globe {
-    height: 320px;
+    height: 280px;
   }
 }

@@ -56,11 +56,12 @@ export default function SplashScreen({ onComplete, isReload = false }) {
       }
 
       // For first load: measure destination for the brand text
-      if (!isReload && navTextEl && splashTextEl) {
-        const navTextRect = navTextEl.getBoundingClientRect();
+      const navTitleEl = document.getElementById('nav-logo-title') || navTextEl;
+      if (!isReload && navTitleEl && splashTextEl) {
+        const navTextRect = navTitleEl.getBoundingClientRect();
         const splashTextRect = splashTextEl.getBoundingClientRect();
 
-        const dx = navTextRect.left - splashTextRect.left;
+        const dx = (navTextRect.left + navTextRect.width / 2) - (splashTextRect.left + splashTextRect.width / 2);
         const dy = (navTextRect.top + navTextRect.height / 2) - (splashTextRect.top + splashTextRect.height / 2);
         const scale = navTextRect.height / splashTextRect.height;
 
@@ -93,7 +94,7 @@ export default function SplashScreen({ onComplete, isReload = false }) {
       initial={{ opacity: 1 }}
       animate={isFlying ? { opacity: 0 } : { opacity: 1 }}
       transition={{ duration: isReload ? 0.8 : 0.85, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-[9999] bg-white flex flex-col items-center justify-center overflow-hidden select-none pointer-events-auto"
+      className="fixed inset-0 h-[100dvh] z-[9999] bg-white flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden px-4 py-6 select-none pointer-events-auto"
     >
       {/* Subtle radial light wash */}
       <div className="absolute inset-0 bg-radial from-slate-100/80 via-transparent to-transparent pointer-events-none" />
@@ -107,13 +108,13 @@ export default function SplashScreen({ onComplete, isReload = false }) {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
-          className="w-[420px] h-[420px] rounded-full border border-dashed border-[#C49A6C]/50 flex items-center justify-center"
+          className="w-[min(86vw,420px)] h-[min(86vw,420px)] rounded-full border border-dashed border-[#C49A6C]/50 flex items-center justify-center"
         >
-          <div className="w-[300px] h-[300px] rounded-full border border-slate-300/60" />
+          <div className="w-[min(62vw,300px)] h-[min(62vw,300px)] rounded-full border border-slate-300/60" />
         </motion.div>
       </motion.div>
 
-      <div className="relative z-10 flex flex-col items-center">
+      <div className="relative z-10 flex flex-col items-center max-w-full my-auto">
 
         {/* Logo Presentation Container */}
         <div className="relative mb-6 flex items-center justify-center">
@@ -184,7 +185,7 @@ export default function SplashScreen({ onComplete, isReload = false }) {
         </div>
 
         {/* Wordmark & Subtitle */}
-        <div className="text-center relative">
+        <div className="text-center relative max-w-full">
           {/* Main Brand Name */}
           <motion.div
             ref={splashTextRef}
@@ -211,8 +212,8 @@ export default function SplashScreen({ onComplete, isReload = false }) {
                   : { duration: 0.85, ease: [0.16, 1, 0.3, 1] }
                 : { delay: 0.25, duration: 0.55 }
             }
-            style={{ transformOrigin: 'left center' }}
-            className="font-heading font-black text-2xl sm:text-3xl lg:text-4xl text-[#071A3D] tracking-[0.24em] mb-1.5"
+            style={{ transformOrigin: 'center center' }}
+            className="inline-block font-heading font-black text-2xl sm:text-3xl lg:text-4xl text-[#071A3D] tracking-[0.24em] mb-1.5"
           >
             OPSYNERA
           </motion.div>
@@ -222,7 +223,7 @@ export default function SplashScreen({ onComplete, isReload = false }) {
             initial={{ opacity: 0 }}
             animate={isFlying ? { opacity: 0, y: -8 } : { opacity: 1, y: 0 }}
             transition={isFlying ? { duration: 0.25 } : { delay: 0.4, duration: 0.4 }}
-            className="text-[10px] sm:text-[11px] font-bold tracking-[0.28em] uppercase text-[#C49A6C]"
+            className="text-[9.5px] sm:text-[11px] font-bold tracking-[0.16em] sm:tracking-[0.28em] uppercase text-[#C49A6C]"
           >
             Strategic Intelligence Advisory
           </motion.p>
@@ -232,7 +233,7 @@ export default function SplashScreen({ onComplete, isReload = false }) {
         <motion.div
           animate={isFlying ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1 }}
           transition={{ duration: 0.25 }}
-          className="mt-7 flex flex-col items-center w-56 sm:w-64"
+          className="mt-7 flex flex-col items-center w-full max-w-[14rem] sm:max-w-[16rem]"
         >
           <div className="w-full h-[2px] bg-slate-200 rounded-full overflow-hidden relative">
             <motion.div

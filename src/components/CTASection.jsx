@@ -39,19 +39,19 @@ export default function CTASection({
               </p>
             )}
 
-            <div className="flex items-center gap-2 mt-4 text-xs text-slate-400">
-              <ShieldCheck size={15} className="text-[#C49A6C]" />
+            <div className="flex items-start sm:items-center gap-2 mt-4 text-xs text-slate-400">
+              <ShieldCheck size={15} className="text-[#C49A6C] flex-shrink-0 mt-0.5 sm:mt-0" />
               <span>All inquiries are held in strict legal and commercial confidentiality.</span>
             </div>
           </div>
 
           {/* Action buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 flex-shrink-0">
-            <Link to={primaryPath} className="btn-gold px-7 py-3 text-sm">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 flex-shrink-0 w-full lg:w-auto">
+            <Link to={primaryPath} className="btn-gold px-7 py-3 text-sm w-full sm:w-auto">
               {primaryBtn} <ArrowRight size={15} />
             </Link>
             {secondaryBtn && (
-              <Link to={secondaryPath} className="btn-pill-outline px-6 py-3 text-sm border-white/20 bg-transparent text-white hover:bg-white hover:text-[#071A3D]">
+              <Link to={secondaryPath} className="btn-pill-outline px-6 py-3 text-sm border-white/20 bg-transparent text-white hover:bg-white hover:text-[#071A3D] w-full sm:w-auto">
                 {secondaryBtn}
               </Link>
             )}

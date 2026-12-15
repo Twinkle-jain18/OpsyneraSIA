@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FileText, Mail, LogOut, Eye,
+  FileText, Mail, LogOut, Eye, Menu,
   Shield, Globe, AlertTriangle,
-  ChevronLeft, ChevronRight, X, ExternalLink,
+  ChevronLeft, ChevronRight, X,
   Plus, Edit2, Trash2, Phone, MessageCircle, Save,
   Building2, Layers, Briefcase, Landmark, Monitor, Loader2
 } from 'lucide-react';
+import { onAuthStateChanged } from 'firebase/auth';
 import { collection, onSnapshot, query, orderBy, doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { auth, db } from '../firebase';
 import { useSiteData } from '../context/SiteDataContext';
 import { useToast } from '../context/ToastContext';
 import { services as defaultServices } from '../data/services';
@@ -36,7 +37,7 @@ const NAV_ITEMS = [
 function Modal({ title, onClose, children, wide = false }) {
   return (
     <div
-      className="fixed inset-0 z-[10001] flex items-center justify-center p-4"
+      className="fixed inset-0 h-[100dvh] z-[10001] flex items-center justify-center p-3 sm:p-4"
       style={{ background: 'rgba(7,26,61,0.65)', backdropFilter: 'blur(6px)' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
@@ -45,11 +46,11 @@ function Modal({ title, onClose, children, wide = false }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 16 }}
         transition={{ duration: 0.2 }}
-        className={`bg-white rounded-2xl shadow-2xl w-full ${wide ? 'max-w-2xl' : 'max-w-md'} overflow-hidden max-h-[90vh] flex flex-col`}
+        className={`bg-white rounded-2xl shadow-2xl w-full ${wide ? 'max-w-2xl' : 'max-w-md'} overflow-hidden max-h-[90dvh] flex flex-col`}
       >
-        <div className="bg-[#071A3D] px-6 py-4 flex items-center justify-between flex-shrink-0">
-          <h3 className="text-white font-bold text-sm">{title}</h3>
-          <button onClick={onClose} className="text-white/60 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
+        <div className="bg-[#071A3D] px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 flex-shrink-0">
+          <h3 className="text-white font-bold text-sm truncate">{title}</h3>
+          <button type="button" onClick={onClose} aria-label="Close modal" className="text-white/70 hover:text-white w-9 h-9 -mr-1 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-center flex-shrink-0">
             <X size={16} />
           </button>
         </div>
@@ -161,9 +162,9 @@ function ServicesManager() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-slate-500 font-medium">{services.length} services</p>
-        <button onClick={openNew} className="flex items-center gap-1.5 bg-[#071A3D] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#0B2450] transition-colors">
+        <button onClick={openNew} className="flex items-center gap-1.5 bg-[#071A3D] text-white text-xs font-bold px-4 py-2.5 min-h-[40px] rounded-xl hover:bg-[#0B2450] transition-colors">
           <Plus size={13} /> Add Service
         </button>
       </div>
@@ -171,8 +172,8 @@ function ServicesManager() {
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
         <div className="divide-y divide-slate-100">
           {services.map((svc) => (
-            <div key={svc.id} className="px-6 py-4 flex items-start justify-between gap-4 hover:bg-slate-50 transition-colors group">
-              <div className="flex items-start gap-4 flex-1 min-w-0">
+            <div key={svc.id} className="px-4 sm:px-6 py-4 flex items-start justify-between gap-3 sm:gap-4 hover:bg-slate-50 transition-colors group">
+              <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
                 <span className="text-xs font-black text-[#C49A6C] bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-lg flex-shrink-0 mt-0.5">{svc.number}</span>
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-[#071A3D] truncate">{svc.title}</p>
@@ -180,9 +181,9 @@ function ServicesManager() {
                   <p className="text-[10px] text-slate-300 mt-0.5">{svc.offerings.length} offering{svc.offerings.length !== 1 ? 's' : ''}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button onClick={() => openEdit(svc)} className="p-1.5 rounded-lg text-slate-400 hover:text-[#071A3D] hover:bg-slate-100 transition-colors"><Edit2 size={13} /></button>
-                <button onClick={() => setDeleting(svc)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"><Trash2 size={13} /></button>
+              <div className="flex items-center gap-1 flex-shrink-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                <button type="button" aria-label={`Edit ${svc.title}`} onClick={() => openEdit(svc)} className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-[#071A3D] hover:bg-slate-100 transition-colors"><Edit2 size={14} /></button>
+                <button type="button" aria-label={`Delete ${svc.title}`} onClick={() => setDeleting(svc)} className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-red-500 hover:bg-red-50 transition-colors"><Trash2 size={14} /></button>
               </div>
             </div>
           ))}
@@ -193,42 +194,42 @@ function ServicesManager() {
       <AnimatePresence>
         {editing && (
           <Modal title={isNew ? 'Add New Service' : 'Edit Service'} onClose={() => setEditing(null)} wide>
-            <div className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <div className="p-4 sm:p-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Title *</label>
-                  <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Service title" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
+                  <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Service title" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Number</label>
-                  <input value={editing.number} onChange={(e) => setEditing({ ...editing, number: e.target.value })} placeholder="01" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
+                  <input value={editing.number} onChange={(e) => setEditing({ ...editing, number: e.target.value })} placeholder="01" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Short Description</label>
-                <textarea value={editing.shortDesc} onChange={(e) => setEditing({ ...editing, shortDesc: e.target.value })} rows={3} placeholder="Brief description…" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] resize-none" />
+                <textarea value={editing.shortDesc} onChange={(e) => setEditing({ ...editing, shortDesc: e.target.value })} rows={3} placeholder="Brief description…" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] resize-none" />
               </div>
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-bold text-[#071A3D] uppercase tracking-wide">Offerings</label>
-                  <button onClick={() => setEditing({ ...editing, offerings: [...editing.offerings, ''] })} className="text-[10px] font-bold text-[#C49A6C] hover:underline flex items-center gap-0.5"><Plus size={10} /> Add</button>
+                  <button type="button" onClick={() => setEditing({ ...editing, offerings: [...editing.offerings, ''] })} className="text-xs font-bold text-[#C49A6C] hover:underline flex items-center gap-1 py-1 px-2"><Plus size={12} /> Add</button>
                 </div>
                 <div className="space-y-2">
                   {editing.offerings.map((o, idx) => (
                     <div key={idx} className="flex items-center gap-2">
-                      <input value={o} onChange={(e) => updateOffering(idx, e.target.value)} placeholder={`Offering ${idx + 1}`} className="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
-                      <button onClick={() => setEditing({ ...editing, offerings: editing.offerings.filter((_, i) => i !== idx) })} className="p-1.5 text-red-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors"><Trash2 size={12} /></button>
+                      <input value={o} onChange={(e) => updateOffering(idx, e.target.value)} placeholder={`Offering ${idx + 1}`} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
+                      <button type="button" aria-label={`Remove offering ${idx + 1}`} onClick={() => setEditing({ ...editing, offerings: editing.offerings.filter((_, i) => i !== idx) })} className="w-9 h-9 flex items-center justify-center flex-shrink-0 text-red-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors"><Trash2 size={14} /></button>
                     </div>
                   ))}
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Note (optional)</label>
-                <input value={editing.note || ''} onChange={(e) => setEditing({ ...editing, note: e.target.value || null })} placeholder="Disclaimer or note…" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
+                <input value={editing.note || ''} onChange={(e) => setEditing({ ...editing, note: e.target.value || null })} placeholder="Disclaimer or note…" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={() => setEditing(null)} className="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
-                <button onClick={handleSave} disabled={!editing.title.trim()} className="flex-1 py-2.5 rounded-xl bg-[#071A3D] text-white text-sm font-bold hover:bg-[#0B2450] disabled:opacity-50 transition-colors flex items-center justify-center gap-2">
+                <button onClick={() => setEditing(null)} className="flex-1 py-2.5 min-h-[44px] rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
+                <button onClick={handleSave} disabled={!editing.title.trim()} className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-[#071A3D] text-white text-sm font-bold hover:bg-[#0B2450] disabled:opacity-50 transition-colors flex items-center justify-center gap-2">
                   <Save size={13} /> {isNew ? 'Add Service' : 'Save Changes'}
                 </button>
               </div>
@@ -274,9 +275,9 @@ function IndustriesManager() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-slate-500 font-medium">{industries.length} industries</p>
-        <button onClick={openNew} className="flex items-center gap-1.5 bg-[#071A3D] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#0B2450] transition-colors">
+        <button onClick={openNew} className="flex items-center gap-1.5 bg-[#071A3D] text-white text-xs font-bold px-4 py-2.5 min-h-[40px] rounded-xl hover:bg-[#0B2450] transition-colors">
           <Plus size={13} /> Add Industry
         </button>
       </div>
@@ -286,22 +287,22 @@ function IndustriesManager() {
           {industries.map((ind) => {
             const IconComp = ICON_MAP[ind.icon] || Building2;
             return (
-              <div key={ind.id} className="px-6 py-4 flex items-start justify-between gap-4 hover:bg-slate-50 transition-colors group">
-                <div className="flex items-start gap-4 flex-1 min-w-0">
+              <div key={ind.id} className="px-4 sm:px-6 py-4 flex items-start justify-between gap-3 sm:gap-4 hover:bg-slate-50 transition-colors group">
+                <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#071A3D]/8 border border-slate-200 flex items-center justify-center flex-shrink-0">
                     <IconComp size={16} className="text-[#071A3D]" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-black text-[#C49A6C]">{ind.number}</span>
+                      <span className="text-[10px] font-black text-[#C49A6C] flex-shrink-0">{ind.number}</span>
                       <p className="text-sm font-bold text-[#071A3D] truncate">{ind.title}</p>
                     </div>
                     <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">{ind.description}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button onClick={() => openEdit(ind)} className="p-1.5 rounded-lg text-slate-400 hover:text-[#071A3D] hover:bg-slate-100 transition-colors"><Edit2 size={13} /></button>
-                  <button onClick={() => setDeleting(ind)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"><Trash2 size={13} /></button>
+                <div className="flex items-center gap-1 flex-shrink-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                  <button type="button" aria-label={`Edit ${ind.title}`} onClick={() => openEdit(ind)} className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-[#071A3D] hover:bg-slate-100 transition-colors"><Edit2 size={14} /></button>
+                  <button type="button" aria-label={`Delete ${ind.title}`} onClick={() => setDeleting(ind)} className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-red-500 hover:bg-red-50 transition-colors"><Trash2 size={14} /></button>
                 </div>
               </div>
             );
@@ -312,26 +313,26 @@ function IndustriesManager() {
       <AnimatePresence>
         {editing && (
           <Modal title={isNew ? 'Add Industry' : 'Edit Industry'} onClose={() => setEditing(null)} wide>
-            <div className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <div className="p-4 sm:p-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Title *</label>
-                  <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Industry title" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
+                  <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Industry title" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Icon</label>
-                  <select value={editing.icon} onChange={(e) => setEditing({ ...editing, icon: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]">
+                  <select value={editing.icon} onChange={(e) => setEditing({ ...editing, icon: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D]">
                     {ICON_OPTIONS.map((ic) => <option key={ic} value={ic}>{ic}</option>)}
                   </select>
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#071A3D] uppercase tracking-wide mb-1">Description</label>
-                <textarea value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} rows={4} placeholder="Industry description…" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] resize-none" />
+                <textarea value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} rows={4} placeholder="Industry description…" className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-sm text-[#071A3D] focus:outline-none focus:ring-2 focus:ring-[#071A3D]/20 focus:border-[#071A3D] resize-none" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={() => setEditing(null)} className="flex-1 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
-                <button onClick={handleSave} disabled={!editing.title.trim()} className="flex-1 py-2.5 rounded-xl bg-[#071A3D] text-white text-sm font-bold hover:bg-[#0B2450] disabled:opacity-50 transition-colors flex items-center justify-center gap-2">
+                <button onClick={() => setEditing(null)} className="flex-1 py-2.5 min-h-[44px] rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Cancel</button>
+                <button onClick={handleSave} disabled={!editing.title.trim()} className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-[#071A3D] text-white text-sm font-bold hover:bg-[#0B2450] disabled:opacity-50 transition-colors flex items-center justify-center gap-2">
                   <Save size={13} /> {isNew ? 'Add Industry' : 'Save Changes'}
                 </button>
               </div>
@@ -412,6 +413,10 @@ function ContactsManager({ contacts, loading }) {
     `https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${name}, this is Opsynera Strategic Intelligence Advisory. We received your inquiry and would like to follow up. How can we assist you?`)}`;
 
   const callLink = (phone) => `tel:${phone.replace(/\s/g, '')}`;
+  const prefBadgeClass = (pref) =>
+    pref === 'WhatsApp' ? 'bg-green-100 text-green-700' :
+    pref === 'Phone' || pref === 'Phone Call' ? 'bg-blue-100 text-blue-700' :
+    'bg-slate-100 text-slate-600';
 
   return (
     <div className="space-y-5">
@@ -438,7 +443,84 @@ function ContactsManager({ contacts, loading }) {
             </p>
           </div>
         ) : (
-        <table className="w-full">
+        <>
+        {/* Mobile stacked inquiry cards (< 768px) */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {contacts.map((c) => (
+            <div key={c.id} className="p-4 space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-[#071A3D] flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-xs font-black">{c.name[0]}</span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#071A3D] truncate">{c.name}</p>
+                    <p className="text-xs text-slate-400 truncate">{c.company}</p>
+                  </div>
+                </div>
+                <select
+                  aria-label={`Status for ${c.name}`}
+                  value={c.status}
+                  onChange={(e) => updateStatus(c.id, e.target.value, c.name)}
+                  className={`text-xs font-bold px-2.5 py-1.5 rounded-full border-0 cursor-pointer flex-shrink-0 focus:outline-none focus:ring-1 focus:ring-[#071A3D]/20 ${STATUS_STYLES[c.status] || 'bg-slate-100 text-slate-700'}`}
+                >
+                  <option value="New">New</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Responded">Responded</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+
+              <div className="text-xs text-slate-600 space-y-1">
+                <p className="font-medium text-[#071A3D]">{c.service}</p>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                  <span className="font-mono">{c.phone}</span>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${prefBadgeClass(c.contactPref)}`}>{c.contactPref}</span>
+                </div>
+                <p className="text-[11px] text-slate-400 font-mono">{c.date}</p>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 pt-1">
+                <a
+                  href={waLink(c.phone, c.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Message ${c.name} on WhatsApp`}
+                  className="min-h-[40px] rounded-xl bg-green-50 text-green-700 hover:bg-green-100 flex items-center justify-center transition-colors"
+                >
+                  <MessageCircle size={15} />
+                </a>
+                <a
+                  href={callLink(c.phone)}
+                  aria-label={`Call ${c.name}`}
+                  className="min-h-[40px] rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 flex items-center justify-center transition-colors"
+                >
+                  <Phone size={15} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setViewing(c)}
+                  aria-label={`View inquiry from ${c.name}`}
+                  className="min-h-[40px] rounded-xl bg-slate-100 text-[#071A3D] hover:bg-slate-200 flex items-center justify-center transition-colors"
+                >
+                  <Eye size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDeleting(c)}
+                  aria-label={`Delete inquiry from ${c.name}`}
+                  className="min-h-[40px] rounded-xl bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center transition-colors"
+                >
+                  <Trash2 size={15} />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet & desktop table (>= 768px) */}
+        <div className="hidden md:block overflow-x-auto">
+        <table className="w-full min-w-[740px]">
           <thead className="bg-slate-50 border-b border-slate-200">
             <tr>
               {['Contact', 'Service', 'Phone', 'Pref.', 'Submitted', 'Status', 'Actions'].map((h) => (
@@ -465,11 +547,7 @@ function ContactsManager({ contacts, loading }) {
                 </td>
                 <td className="px-4 py-3.5 text-xs font-mono text-slate-600 whitespace-nowrap">{c.phone}</td>
                 <td className="px-4 py-3.5">
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap ${
-                    c.contactPref === 'WhatsApp' ? 'bg-green-100 text-green-700' :
-                    c.contactPref === 'Phone' || c.contactPref === 'Phone Call' ? 'bg-blue-100 text-blue-700' :
-                    'bg-slate-100 text-slate-600'
-                  }`}>{c.contactPref}</span>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap ${prefBadgeClass(c.contactPref)}`}>{c.contactPref}</span>
                 </td>
                 <td className="px-4 py-3.5 text-[10px] text-slate-400 font-mono whitespace-nowrap">{c.date}</td>
                 <td className="px-4 py-3.5">
@@ -492,33 +570,33 @@ function ContactsManager({ contacts, loading }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Message on WhatsApp"
-                      className="p-1.5 rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition-colors"
+                      className="p-2 rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition-colors"
                     >
-                      <MessageCircle size={13} />
+                      <MessageCircle size={14} />
                     </a>
                     {/* Call */}
                     <a
                       href={callLink(c.phone)}
                       title="Call"
-                      className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
+                      className="p-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
                     >
-                      <Phone size={13} />
+                      <Phone size={14} />
                     </a>
                     {/* View */}
                     <button
                       onClick={() => setViewing(c)}
                       title="View details"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-[#071A3D] hover:bg-slate-100 transition-colors cursor-pointer"
+                      className="p-2 rounded-lg text-slate-400 hover:text-[#071A3D] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
-                      <Eye size={13} />
+                      <Eye size={14} />
                     </button>
                     {/* Delete */}
                     <button
                       onClick={() => setDeleting(c)}
                       title="Delete from database"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                      className="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </td>
@@ -526,6 +604,8 @@ function ContactsManager({ contacts, loading }) {
             ))}
           </tbody>
         </table>
+        </div>
+        </>
         )}
       </div>
 
@@ -533,7 +613,7 @@ function ContactsManager({ contacts, loading }) {
       <AnimatePresence>
         {viewing && (
           <Modal title={`Inquiry: ${viewing.name}`} onClose={() => setViewing(null)} wide={true}>
-            <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-100 text-xs">
                 <div>
                   <span className="font-bold text-slate-400 uppercase tracking-wide block text-[10px]">Client Name</span>
@@ -545,7 +625,7 @@ function ContactsManager({ contacts, loading }) {
                 </div>
                 <div>
                   <span className="font-bold text-slate-400 uppercase tracking-wide block text-[10px]">Email Address</span>
-                  <a href={`mailto:${viewing.email}`} className="text-blue-600 hover:underline font-semibold">{viewing.email}</a>
+                  <a href={`mailto:${viewing.email}`} className="text-blue-600 hover:underline font-semibold break-all">{viewing.email}</a>
                 </div>
                 <div>
                   <span className="font-bold text-slate-400 uppercase tracking-wide block text-[10px]">Phone Number</span>
@@ -586,7 +666,7 @@ function ContactsManager({ contacts, loading }) {
                   <select
                     value={viewing.status}
                     onChange={(e) => updateStatus(viewing.id, e.target.value, viewing.name)}
-                    className={`text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer ${STATUS_STYLES[viewing.status] || 'bg-slate-100 text-slate-700'}`}
+                    className={`text-sm sm:text-xs font-bold px-3 py-2 min-h-[40px] rounded-xl border border-slate-200 cursor-pointer ${STATUS_STYLES[viewing.status] || 'bg-slate-100 text-slate-700'}`}
                   >
                     <option value="New">New</option>
                     <option value="In Review">In Review</option>
@@ -600,13 +680,13 @@ function ContactsManager({ contacts, loading }) {
                     href={waLink(viewing.phone, viewing.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-green-600 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-green-700 transition-colors shadow-xs"
+                    className="px-4 py-2.5 min-h-[40px] rounded-xl bg-green-600 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-green-700 transition-colors shadow-xs"
                   >
                     <MessageCircle size={14} /> WhatsApp
                   </a>
                   <a
                     href={callLink(viewing.phone)}
-                    className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-blue-700 transition-colors shadow-xs"
+                    className="px-4 py-2.5 min-h-[40px] rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-blue-700 transition-colors shadow-xs"
                   >
                     <Phone size={14} /> Call
                   </a>
@@ -615,14 +695,14 @@ function ContactsManager({ contacts, loading }) {
 
               {/* Admin Internal Notes (Saved to DB) */}
               <div className="pt-3 border-t border-slate-100">
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
                     Internal Advisory Notes (Admin Only, Saved to Database):
                   </span>
                   <button
                     onClick={handleSaveNotes}
                     disabled={savingNotes}
-                    className="text-xs font-bold text-[#071A3D] hover:text-[#C49A6C] flex items-center gap-1 transition-colors cursor-pointer"
+                    className="text-xs font-bold text-[#071A3D] hover:text-[#C49A6C] flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 min-h-[36px] flex-shrink-0"
                   >
                     <Save size={13} /> {savingNotes ? 'Saving...' : 'Save Notes'}
                   </button>
@@ -632,7 +712,7 @@ function ContactsManager({ contacts, loading }) {
                   onChange={(e) => setAdminNotesInput(e.target.value)}
                   placeholder="Record internal case notes, research assignments, or clearance tags..."
                   rows={3}
-                  className="w-full p-3 rounded-xl border border-slate-200 text-xs text-slate-700 outline-none focus:border-[#071A3D] focus:ring-1 focus:ring-[#071A3D]/20 transition-all resize-none"
+                  className="w-full p-3 rounded-xl border border-slate-200 text-base sm:text-sm text-slate-700 outline-none focus:border-[#071A3D] focus:ring-1 focus:ring-[#071A3D]/20 transition-all resize-none"
                 />
               </div>
 
@@ -658,11 +738,18 @@ function ContactsManager({ contacts, loading }) {
 // ═══════════════════════════════════════════════════════════════
 //  MAIN ADMIN PANEL
 // ═══════════════════════════════════════════════════════════════
-export default function AdminPanel({ onLogout, onViewSite }) {
+export default function AdminPanel({ active = true, onLogout }) {
   const { addToast } = useToast();
   const [activeTab, setActiveTab]               = useState('services');
   const [sidebarOpen, setSidebarOpen]           = useState(true);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [confirmLogout, setConfirmLogout]       = useState(false);
+
+  // Lock background page scroll while Admin Panel overlay is open
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, []);
   const [inquiries, setInquiries]               = useState([]);
   const [inquiriesLoading, setInquiriesLoading] = useState(true);
   const [seenInquiryIds, setSeenInquiryIds]     = useState(() => {
@@ -675,48 +762,91 @@ export default function AdminPanel({ onLogout, onViewSite }) {
     }
   });
 
-  // Live Firestore subscription to 'inquiries' so sidebar badge updates from any tab
+  // Live Firestore subscription to 'inquiries' gated by active session and Firebase Auth state
   useEffect(() => {
-    setInquiriesLoading(true);
-    const q = query(collection(db, 'inquiries'), orderBy('submittedAt', 'desc'));
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const list = snapshot.docs.map((docSnap) => {
-          const data = docSnap.data();
-          let dateStr = 'Recent';
-          if (data.submittedAt?.toDate) {
-            dateStr = data.submittedAt.toDate().toLocaleString('en-GB', {
-              day: '2-digit', month: 'short', year: 'numeric',
-              hour: '2-digit', minute: '2-digit'
-            });
-          }
-          return {
-            id: docSnap.id,
-            name: data.fullName || 'Anonymous',
-            company: data.company || '—',
-            service: data.service || '—',
-            industry: data.industry || '—',
-            phone: data.phone || '—',
-            email: data.email || '—',
-            description: data.description || '',
-            contactPref: data.contactMethod || 'Email',
-            date: dateStr,
-            status: data.status || 'New',
-            adminNotes: data.adminNotes || '',
-          };
-        });
-        setInquiries(list);
-        setInquiriesLoading(false);
-      },
-      (err) => {
-        console.error('Error fetching inquiries from Firestore:', err);
-        setInquiriesLoading(false);
-        addToast('Failed to connect to Firestore inquiries collection.', 'error');
+    if (!active) {
+      setInquiriesLoading(false);
+      return undefined;
+    }
+
+    let unsubscribeSnapshot = null;
+    let isMounted = true;
+
+    const cleanupSnapshot = () => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
       }
-    );
-    return () => unsubscribe();
-  }, [addToast]);
+    };
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      cleanupSnapshot();
+
+      if (!user) {
+        if (isMounted) {
+          setInquiries([]);
+          setInquiriesLoading(false);
+        }
+        return;
+      }
+
+      if (isMounted) setInquiriesLoading(true);
+      const q = query(collection(db, 'inquiries'), orderBy('submittedAt', 'desc'));
+      unsubscribeSnapshot = onSnapshot(
+        q,
+        (snapshot) => {
+          const list = snapshot.docs.map((docSnap) => {
+            const data = docSnap.data();
+            let dateStr = 'Recent';
+            if (data.submittedAt?.toDate) {
+              dateStr = data.submittedAt.toDate().toLocaleString('en-GB', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+              });
+            }
+            return {
+              id: docSnap.id,
+              name: data.fullName || 'Anonymous',
+              company: data.company || '—',
+              service: data.service || '—',
+              industry: data.industry || '—',
+              phone: data.phone || '—',
+              email: data.email || '—',
+              description: data.description || '',
+              contactPref: data.contactMethod || 'Email',
+              date: dateStr,
+              status: data.status || 'New',
+              adminNotes: data.adminNotes || '',
+            };
+          });
+          if (isMounted) {
+            setInquiries(list);
+            setInquiriesLoading(false);
+          }
+        },
+        (err) => {
+          // Ignore permission errors caused by an ongoing or completed sign-out
+          if (err?.code === 'permission-denied' && !auth.currentUser) {
+            return;
+          }
+          console.error('Error fetching inquiries from Firestore:', err);
+          if (isMounted) setInquiriesLoading(false);
+          addToast(
+            err?.code === 'permission-denied'
+              ? 'Permission denied accessing Firestore inquiries. Verify deployed Firestore rules and admin UID.'
+              : 'Failed to connect to Firestore inquiries collection.',
+            'error'
+          );
+        }
+      );
+    });
+
+    return () => {
+      isMounted = false;
+      unsubscribeAuth();
+      cleanupSnapshot();
+    };
+  }, [active, addToast]);
 
   // Mark incoming inquiries as seen once the admin opens the Responses tab
   useEffect(() => {
@@ -743,80 +873,129 @@ export default function AdminPanel({ onLogout, onViewSite }) {
     (c) => c.status === 'New' && !seenSet.has(c.id)
   ).length;
 
-  return (
-    <div className="fixed inset-0 z-[9998] flex bg-[#F5F7FA] overflow-hidden" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+  const renderSidebarContent = (expanded, onCloseMobile) => (
+    <>
+      {/* Logo */}
+      <div className="px-3.5 py-4 sm:py-5 flex items-center justify-between gap-3 border-b border-white/10">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-[#C49A6C]/20 border border-[#C49A6C]/30 flex items-center justify-center flex-shrink-0">
+            <Shield size={18} className="text-[#C49A6C]" />
+          </div>
+          {expanded && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.08 }} className="min-w-0">
+              <p className="text-[9px] font-black tracking-[0.2em] text-[#C49A6C] uppercase leading-none">Opsynera</p>
+              <p className="text-white font-bold text-xs tracking-wide mt-0.5 truncate">Admin Panel</p>
+            </motion.div>
+          )}
+        </div>
+        {onCloseMobile && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close menu"
+            className="w-10 h-10 -mr-1.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 flex items-center justify-center flex-shrink-0"
+          >
+            <X size={18} />
+          </button>
+        )}
+      </div>
 
-      {/* Sidebar Wrapper — allows middle edge collapse toggle to sit cleanly on the blue divider line */}
-      <div className="relative flex-shrink-0 h-full z-20">
+      {/* Nav */}
+      <nav className="flex-1 py-4 space-y-1 px-2 overflow-y-auto">
+        {NAV_ITEMS.map(({ key, label, Icon }) => (
+          <button
+            key={key}
+            onClick={() => {
+              setActiveTab(key);
+              onCloseMobile?.();
+            }}
+            title={!expanded ? label : undefined}
+            className={`relative w-full flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-left transition-all duration-150 ${
+              activeTab === key ? 'bg-white/12 text-white' : 'text-white/50 hover:text-white/80 hover:bg-white/5'
+            }`}
+          >
+            <Icon size={17} className="flex-shrink-0" />
+            {expanded && <span className="text-sm font-semibold truncate">{label}</span>}
+
+            {expanded && (
+              <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
+                {key === 'contacts' && unseenResponsesCount > 0 && (
+                  <span
+                    aria-label={`${unseenResponsesCount} new unseen responses`}
+                    className="min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold flex items-center justify-center leading-none shadow-xs"
+                  >
+                    {unseenResponsesCount > 99 ? '99+' : unseenResponsesCount}
+                  </span>
+                )}
+                {activeTab === key && <ChevronRight size={13} className="opacity-50" />}
+              </div>
+            )}
+
+            {!expanded && key === 'contacts' && unseenResponsesCount > 0 && (
+              <span
+                aria-label={`${unseenResponsesCount} new unseen responses`}
+                className="absolute top-1.5 right-2 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-extrabold flex items-center justify-center leading-none ring-2 ring-[#071A3D]"
+              >
+                {unseenResponsesCount > 99 ? '99+' : unseenResponsesCount}
+              </span>
+            )}
+          </button>
+        ))}
+      </nav>
+
+      {/* Footer */}
+      <div className="px-2 py-3 border-t border-white/10">
+        <button
+          onClick={() => {
+            onCloseMobile?.();
+            setConfirmLogout(true);
+          }}
+          title={!expanded ? 'Sign Out' : undefined}
+          className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all cursor-pointer"
+        >
+          <LogOut size={17} className="flex-shrink-0" />
+          {expanded && <span className="text-sm font-semibold">Sign Out</span>}
+        </button>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="fixed inset-0 h-[100dvh] z-[9998] flex bg-[#F5F7FA] overflow-hidden" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+
+      {/* Mobile Drawer Backdrop + Slide-over Sidebar (< 768px) */}
+      <AnimatePresence>
+        {mobileSidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs md:hidden"
+            onClick={() => setMobileSidebarOpen(false)}
+          >
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-[240px] max-w-[80vw] h-full bg-[#071A3D] flex flex-col shadow-2xl pb-[env(safe-area-inset-bottom)]"
+            >
+              {renderSidebarContent(true, () => setMobileSidebarOpen(false))}
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Desktop Sidebar Wrapper (>= 768px) — allows middle edge collapse toggle on divider */}
+      <div className="hidden md:block relative flex-shrink-0 h-full z-20">
         <motion.aside
           animate={{ width: sidebarOpen ? 220 : 68 }}
           transition={{ duration: 0.25, ease: 'easeInOut' }}
           className="bg-[#071A3D] flex flex-col overflow-hidden h-full"
         >
-          {/* Logo */}
-          <div className="px-3.5 py-5 flex items-center gap-3 border-b border-white/10">
-            <div className="w-9 h-9 rounded-xl bg-[#C49A6C]/20 border border-[#C49A6C]/30 flex items-center justify-center flex-shrink-0">
-              <Shield size={18} className="text-[#C49A6C]" />
-            </div>
-            {sidebarOpen && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
-                <p className="text-[9px] font-black tracking-[0.2em] text-[#C49A6C] uppercase leading-none">Opsynera</p>
-                <p className="text-white font-bold text-xs tracking-wide mt-0.5">Admin Panel</p>
-              </motion.div>
-            )}
-          </div>
-
-          {/* Nav */}
-          <nav className="flex-1 py-4 space-y-1 px-2">
-            {NAV_ITEMS.map(({ key, label, Icon }) => (
-              <button
-                key={key}
-                onClick={() => setActiveTab(key)}
-                title={!sidebarOpen ? label : undefined}
-                className={`relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-150 ${
-                  activeTab === key ? 'bg-white/12 text-white' : 'text-white/50 hover:text-white/80 hover:bg-white/5'
-                }`}
-              >
-                <Icon size={17} className="flex-shrink-0" />
-                {sidebarOpen && <span className="text-sm font-semibold truncate">{label}</span>}
-
-                {sidebarOpen && (
-                  <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
-                    {key === 'contacts' && unseenResponsesCount > 0 && (
-                      <span
-                        aria-label={`${unseenResponsesCount} new unseen responses`}
-                        className="min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold flex items-center justify-center leading-none shadow-xs"
-                      >
-                        {unseenResponsesCount > 99 ? '99+' : unseenResponsesCount}
-                      </span>
-                    )}
-                    {activeTab === key && <ChevronRight size={13} className="opacity-50" />}
-                  </div>
-                )}
-
-                {!sidebarOpen && key === 'contacts' && unseenResponsesCount > 0 && (
-                  <span
-                    aria-label={`${unseenResponsesCount} new unseen responses`}
-                    className="absolute top-1.5 right-2 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-extrabold flex items-center justify-center leading-none ring-2 ring-[#071A3D]"
-                  >
-                    {unseenResponsesCount > 99 ? '99+' : unseenResponsesCount}
-                  </span>
-                )}
-              </button>
-            ))}
-          </nav>
-
-          {/* Footer */}
-          <div className="px-2 py-3 border-t border-white/10">
-            <button
-              onClick={() => setConfirmLogout(true)}
-              title={!sidebarOpen ? 'Sign Out' : undefined}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all cursor-pointer"
-            >
-              <LogOut size={17} className="flex-shrink-0" />
-              {sidebarOpen && <span className="text-sm font-semibold">Sign Out</span>}
-            </button>
-          </div>
+          {renderSidebarContent(sidebarOpen, null)}
         </motion.aside>
 
         {/* Collapse / Open Toggle Centered on the Sidebar's Right Blue Edge */}
@@ -836,31 +1015,37 @@ export default function AdminPanel({ onLogout, onViewSite }) {
       </div>
 
       {/* Main */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {/* Top Bar */}
-        <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between flex-shrink-0">
-          <div>
-            <h1 className="text-[#071A3D] font-extrabold text-base tracking-tight capitalize">
-              {NAV_ITEMS.find((n) => n.key === activeTab)?.label || 'Admin'}
-            </h1>
-            <p className="text-xs text-slate-400 font-medium">Opsynera Strategic Intelligence • Admin Access</p>
-          </div>
-          <div className="flex items-center gap-3">
+        <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3 flex-shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <button
               type="button"
-              onClick={onViewSite}
-              className="flex items-center gap-1.5 text-xs font-semibold text-[#071A3D] border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
+              onClick={() => setMobileSidebarOpen(true)}
+              aria-label="Open admin navigation"
+              className="md:hidden relative w-11 h-11 -ml-2 rounded-xl text-[#071A3D] hover:bg-slate-100 flex items-center justify-center flex-shrink-0"
             >
-              <ExternalLink size={12} /> View Site
+              <Menu size={21} />
+              {unseenResponsesCount > 0 && (
+                <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-red-600 ring-2 ring-white" />
+              )}
             </button>
-            <div className="w-8 h-8 rounded-full bg-[#071A3D] flex items-center justify-center">
+            <div className="min-w-0">
+              <h1 className="text-[#071A3D] font-extrabold text-base tracking-tight capitalize truncate">
+                {NAV_ITEMS.find((n) => n.key === activeTab)?.label || 'Admin'}
+              </h1>
+              <p className="hidden sm:block text-xs text-slate-400 font-medium truncate">Opsynera Strategic Intelligence • Admin Access</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#071A3D] flex items-center justify-center flex-shrink-0">
               <span className="text-white text-xs font-black">A</span>
             </div>
           </div>
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}

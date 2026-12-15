@@ -33,9 +33,9 @@ export default function EngagementTimeline() {
   return (
     /* Flex row on desktop — phase cards + arrows between them.
        Falls back to stacked grid on mobile.                     */
-    <div className="flex flex-col md:flex-row items-stretch gap-0">
+    <div className="flex flex-col lg:flex-row items-stretch gap-0">
       {steps.map((step, i) => (
-        <div key={step.number} className="flex flex-row md:flex-row items-center flex-1 min-w-0">
+        <div key={step.number} className="flex flex-col lg:flex-row items-stretch lg:items-center flex-1 min-w-0">
 
           {/* ── Phase card ── */}
           <motion.div
@@ -43,7 +43,7 @@ export default function EngagementTimeline() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: i * 0.08 }}
             viewport={{ once: true }}
-            className="flex-1 min-w-0 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs
+            className="flex-1 min-w-0 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs
                        hover:border-[#C49A6C] hover:shadow-md transition-all duration-200
                        flex flex-col justify-between group"
           >
@@ -77,10 +77,10 @@ export default function EngagementTimeline() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: i * 0.08 + 0.2 }}
               viewport={{ once: true }}
-              /* On mobile: horizontal arrow rotated down; on desktop: horizontal */
+              /* On mobile/tablet: centered downward arrow; on desktop: horizontal */
               className="flex-shrink-0 flex items-center justify-center
-                         mx-1 my-3 md:my-0 md:mx-2
-                         rotate-90 md:rotate-0"
+                         mx-auto my-2.5 lg:my-0 lg:mx-2
+                         rotate-90 lg:rotate-0"
             >
               <div className="w-7 h-7 rounded-full bg-[#071A3D] flex items-center justify-center shadow-sm">
                 <ArrowRight size={14} className="text-[#C49A6C]" />

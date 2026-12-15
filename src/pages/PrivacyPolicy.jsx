@@ -96,10 +96,10 @@ export default function PrivacyPolicy() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: i * 0.04 }}
                 viewport={{ once: true }}
-                className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-xs"
+                className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-8 shadow-xs"
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="w-5 h-[2px] bg-[#C49A6C] rounded-full inline-block" />
+                  <span className="w-5 h-[2px] bg-[#C49A6C] rounded-full inline-block flex-shrink-0" />
                   <h2 className="text-lg font-bold text-[#071A3D]">
                     {section.title}
                   </h2>
@@ -121,7 +121,7 @@ export default function PrivacyPolicy() {
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4 bg-[#F5F7FA] p-4 rounded-xl border border-slate-200/60">
                     {section.list.map((item) => (
                       <li key={item} className="flex items-center gap-2 text-xs text-slate-700">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C49A6C]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C49A6C] flex-shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -135,8 +135,8 @@ export default function PrivacyPolicy() {
                 )}
 
                 {section.draft && (
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-[11px] font-semibold text-amber-700">
-                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-start sm:items-center gap-2 text-[11px] font-semibold text-amber-700">
+                    <span className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0 mt-1 sm:mt-0" />
                     <span>{section.draft}</span>
                   </div>
                 )}

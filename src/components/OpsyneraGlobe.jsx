@@ -223,12 +223,12 @@ function GlobeFallback() {
  */
 export default function OpsyneraGlobe({
   className = "",
-  height = "540px",
+  height,
 }) {
   return (
     <div
       className={`opsynera-globe ${className}`.trim()}
-      style={{ height }}
+      style={height ? { '--globe-height': height } : undefined}
       aria-label="Animated blue digital Earth with intelligence network orbits"
       role="img"
     >

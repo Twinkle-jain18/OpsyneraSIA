@@ -20,7 +20,7 @@ export default function Services() {
   const { services } = useSiteData();
   const highlightedId = useHashScrollAndHighlight();
   return (
-    <main className="bg-transparent">
+    <main className="bg-transparent overflow-x-clip">
       <PageHero
         eyebrow="What We Offer"
         heading="Our Advisory Services"
@@ -58,15 +58,13 @@ export default function Services() {
                       }
                     : {}
                 }
-                className={`scroll-mt-28 relative rounded-3xl transition-all duration-700 p-6 sm:p-9 -m-6 sm:-m-9 ${
+                className={`scroll-mt-28 relative rounded-3xl transition-all duration-700 p-4 sm:p-6 lg:p-8 ${
                   isHighlighted
                     ? 'bg-gradient-to-r from-[#C49A6C]/[0.09] via-[#071A3D]/[0.03] to-[#C49A6C]/[0.09] ring-2 ring-[#C49A6C] shadow-[0_0_50px_rgba(196,154,108,0.40)]'
                     : ''
                 }`}
               >
-                <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center ${
-                  isEven ? '' : 'lg:flex-row-reverse'
-                }`}>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                   
                   {/* Text Details Column (7 cols) */}
                   <div className={`lg:col-span-7 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
@@ -101,7 +99,7 @@ export default function Services() {
                     </p>
 
                     {/* Offerings list */}
-                    <div className="bg-[#F5F7FA] border border-slate-200/80 rounded-2xl p-6 mb-6">
+                    <div className="bg-[#F5F7FA] border border-slate-200/80 rounded-2xl p-4 sm:p-6 mb-6">
                       <div className="text-xs font-bold uppercase tracking-wider text-[#071A3D] mb-3">
                         Key Advisory Capabilities:
                       </div>
@@ -127,16 +125,16 @@ export default function Services() {
                       </div>
                     )}
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                       <Link
                         to={`/contact?service=${encodeURIComponent(service.title)}`}
-                        className="btn-gold text-xs px-5 py-2.5"
+                        className="btn-gold text-xs px-5 py-2.5 w-full sm:w-auto"
                       >
-                        Enquire About This Service <ArrowRight size={13} />
+                        Enquire About This Service <ArrowRight size={13} className="flex-shrink-0" />
                       </Link>
                       <Link
                         to="/contact"
-                        className="btn-pill-outline text-xs px-5 py-2.5"
+                        className="btn-pill-outline text-xs px-5 py-2.5 w-full sm:w-auto"
                       >
                         Request Scope Brief
                       </Link>
@@ -146,7 +144,7 @@ export default function Services() {
 
                   {/* Visual Card / Side Showcase (5 cols) */}
                   <div className={`lg:col-span-5 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
-                    <div className={`bg-[#071A3D] rounded-3xl p-8 sm:p-10 text-white relative overflow-hidden transition-all duration-500 ${
+                    <div className={`bg-[#071A3D] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-white relative overflow-hidden transition-all duration-500 ${
                       isHighlighted ? 'ring-2 ring-[#C49A6C] shadow-[0_0_35px_rgba(196,154,108,0.45)] border-t-2 border-[#C49A6C]' : 'shadow-lg border-t-2 border-[#C49A6C]'
                     }`}>
                       <div className="absolute inset-0 dot-matrix-dark opacity-25 pointer-events-none" />
