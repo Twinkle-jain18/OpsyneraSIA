@@ -10,7 +10,7 @@ export default function Contact() {
   const hasContact = contact.email || contact.phone || contact.address;
 
   return (
-    <main className="bg-transparent">
+    <main className="bg-transparent overflow-x-clip">
       <PageHero
         eyebrow="Get In Touch"
         heading="Contact Opsynera"
@@ -19,7 +19,7 @@ export default function Contact() {
       />
 
       <section className="site-container py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
           
           {/* Left Column: Engagement Information & Privacy */}
           <motion.div
@@ -71,7 +71,7 @@ export default function Contact() {
                       <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#C49A6C] block mb-1">
                         Direct Email
                       </span>
-                      <a href={`mailto:${contact.email}`} className="text-sm font-bold text-[#071A3D] hover:underline">
+                      <a href={`mailto:${contact.email}`} className="text-sm font-bold text-[#071A3D] hover:underline break-all">
                         {contact.email}
                       </a>
                     </div>
@@ -115,7 +115,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-md"
+            className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 border border-slate-200/90 shadow-md"
           >
             <div className="mb-6">
               <span className="w-6 h-[3px] bg-[#C49A6C] rounded-full inline-block mb-2" />
