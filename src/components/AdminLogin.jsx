@@ -55,10 +55,14 @@ export default function AdminLogin({ onSuccess, onClose }) {
 
     try {
       // Firebase verifies credentials server-side — no local comparison
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-      // onAuthStateChanged in App.jsx handles the UID check and sets adminLoggedIn
+      const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
+      // Wait for Firestore admin authorization verification before closing modal or opening AdminPanel
+      const verification = await onSuccess?.(credential.user);
       setLoading(false);
-      onSuccess();
+
+      if (verification?.authorized === false) {
+        setError(verification.error || 'Access denied. This account is not authorized.');
+      }
     } catch (err) {
       setLoading(false);
       const next = attempts + 1;

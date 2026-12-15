@@ -3,12 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileText, Mail, LogOut, Eye, Menu,
   Shield, Globe, AlertTriangle,
-  ChevronLeft, ChevronRight, X, ExternalLink,
+  ChevronLeft, ChevronRight, X,
   Plus, Edit2, Trash2, Phone, MessageCircle, Save,
   Building2, Layers, Briefcase, Landmark, Monitor, Loader2
 } from 'lucide-react';
+import { onAuthStateChanged } from 'firebase/auth';
 import { collection, onSnapshot, query, orderBy, doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { auth, db } from '../firebase';
 import { useSiteData } from '../context/SiteDataContext';
 import { useToast } from '../context/ToastContext';
 import { services as defaultServices } from '../data/services';
@@ -737,7 +738,7 @@ function ContactsManager({ contacts, loading }) {
 // ═══════════════════════════════════════════════════════════════
 //  MAIN ADMIN PANEL
 // ═══════════════════════════════════════════════════════════════
-export default function AdminPanel({ onLogout, onViewSite }) {
+export default function AdminPanel({ active = true, onLogout }) {
   const { addToast } = useToast();
   const [activeTab, setActiveTab]               = useState('services');
   const [sidebarOpen, setSidebarOpen]           = useState(true);
@@ -761,48 +762,91 @@ export default function AdminPanel({ onLogout, onViewSite }) {
     }
   });
 
-  // Live Firestore subscription to 'inquiries' so sidebar badge updates from any tab
+  // Live Firestore subscription to 'inquiries' gated by active session and Firebase Auth state
   useEffect(() => {
-    setInquiriesLoading(true);
-    const q = query(collection(db, 'inquiries'), orderBy('submittedAt', 'desc'));
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        const list = snapshot.docs.map((docSnap) => {
-          const data = docSnap.data();
-          let dateStr = 'Recent';
-          if (data.submittedAt?.toDate) {
-            dateStr = data.submittedAt.toDate().toLocaleString('en-GB', {
-              day: '2-digit', month: 'short', year: 'numeric',
-              hour: '2-digit', minute: '2-digit'
-            });
-          }
-          return {
-            id: docSnap.id,
-            name: data.fullName || 'Anonymous',
-            company: data.company || '—',
-            service: data.service || '—',
-            industry: data.industry || '—',
-            phone: data.phone || '—',
-            email: data.email || '—',
-            description: data.description || '',
-            contactPref: data.contactMethod || 'Email',
-            date: dateStr,
-            status: data.status || 'New',
-            adminNotes: data.adminNotes || '',
-          };
-        });
-        setInquiries(list);
-        setInquiriesLoading(false);
-      },
-      (err) => {
-        console.error('Error fetching inquiries from Firestore:', err);
-        setInquiriesLoading(false);
-        addToast('Failed to connect to Firestore inquiries collection.', 'error');
+    if (!active) {
+      setInquiriesLoading(false);
+      return undefined;
+    }
+
+    let unsubscribeSnapshot = null;
+    let isMounted = true;
+
+    const cleanupSnapshot = () => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
       }
-    );
-    return () => unsubscribe();
-  }, [addToast]);
+    };
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      cleanupSnapshot();
+
+      if (!user) {
+        if (isMounted) {
+          setInquiries([]);
+          setInquiriesLoading(false);
+        }
+        return;
+      }
+
+      if (isMounted) setInquiriesLoading(true);
+      const q = query(collection(db, 'inquiries'), orderBy('submittedAt', 'desc'));
+      unsubscribeSnapshot = onSnapshot(
+        q,
+        (snapshot) => {
+          const list = snapshot.docs.map((docSnap) => {
+            const data = docSnap.data();
+            let dateStr = 'Recent';
+            if (data.submittedAt?.toDate) {
+              dateStr = data.submittedAt.toDate().toLocaleString('en-GB', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+              });
+            }
+            return {
+              id: docSnap.id,
+              name: data.fullName || 'Anonymous',
+              company: data.company || '—',
+              service: data.service || '—',
+              industry: data.industry || '—',
+              phone: data.phone || '—',
+              email: data.email || '—',
+              description: data.description || '',
+              contactPref: data.contactMethod || 'Email',
+              date: dateStr,
+              status: data.status || 'New',
+              adminNotes: data.adminNotes || '',
+            };
+          });
+          if (isMounted) {
+            setInquiries(list);
+            setInquiriesLoading(false);
+          }
+        },
+        (err) => {
+          // Ignore permission errors caused by an ongoing or completed sign-out
+          if (err?.code === 'permission-denied' && !auth.currentUser) {
+            return;
+          }
+          console.error('Error fetching inquiries from Firestore:', err);
+          if (isMounted) setInquiriesLoading(false);
+          addToast(
+            err?.code === 'permission-denied'
+              ? 'Permission denied accessing Firestore inquiries. Verify deployed Firestore rules and admin UID.'
+              : 'Failed to connect to Firestore inquiries collection.',
+            'error'
+          );
+        }
+      );
+    });
+
+    return () => {
+      isMounted = false;
+      unsubscribeAuth();
+      cleanupSnapshot();
+    };
+  }, [active, addToast]);
 
   // Mark incoming inquiries as seen once the admin opens the Responses tab
   useEffect(() => {
@@ -994,13 +1038,6 @@ export default function AdminPanel({ onLogout, onViewSite }) {
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            <button
-              type="button"
-              onClick={onViewSite}
-              className="flex items-center gap-1.5 text-xs font-semibold text-[#071A3D] border border-slate-200 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
-            >
-              <ExternalLink size={12} /> <span className="hidden xs:inline sm:inline">View Site</span>
-            </button>
             <div className="w-8 h-8 rounded-full bg-[#071A3D] flex items-center justify-center flex-shrink-0">
               <span className="text-white text-xs font-black">A</span>
             </div>

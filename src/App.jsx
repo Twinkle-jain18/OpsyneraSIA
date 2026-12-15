@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
@@ -47,12 +47,13 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
-  const navigate = useNavigate();
   const [splashDone,     setSplashDone]     = useState(false);
   const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [adminLoggedIn,  setAdminLoggedIn]  = useState(false);
   // null = still checking Firebase session | false = not logged in | true = authorised admin
   const [authChecked,    setAuthChecked]    = useState(false);
+  const pendingSignOutRef = useRef(false);
+  const verifyPromiseRef  = useRef({ uid: null, promise: null });
 
   // Detect whether current session is a page reload (F5 / browser refresh)
   const [isReload] = useState(() => {
@@ -81,52 +82,95 @@ export default function App() {
   // 4-click secret trigger — no time limit between clicks
   const clickCountRef = useRef(0);
 
+  // Verify admin membership and bootstrap initial superadmin record once per UID
+  const verifyAdminUser = useCallback(async (user) => {
+    if (!user) {
+      return { authorized: false, error: 'Authentication required.' };
+    }
+
+    if (verifyPromiseRef.current.uid === user.uid && verifyPromiseRef.current.promise) {
+      return verifyPromiseRef.current.promise;
+    }
+
+    const promise = (async () => {
+      try {
+        const adminDocRef = doc(db, 'admins', user.uid);
+        let adminSnap = await getDoc(adminDocRef);
+
+        // Bootstrap initial admin record in Firestore DB if it does not yet exist
+        if (!adminSnap.exists() && user.uid === BOOTSTRAP_ADMIN_UID) {
+          const initialAdminData = {
+            uid: user.uid,
+            email: user.email || 'opsynerastatintadvisory@gmail.com',
+            role: 'superadmin',
+            isActive: true,
+            createdAt: serverTimestamp(),
+            lastLogin: serverTimestamp(),
+          };
+          try {
+            await setDoc(adminDocRef, initialAdminData);
+            adminSnap = await getDoc(adminDocRef);
+          } catch (initErr) {
+            console.warn('Initial admin DB record bootstrap note:', initErr);
+          }
+        }
+
+        if (adminSnap.exists() && adminSnap.data()?.isActive !== false) {
+          // Update lastLogin timestamp in database
+          setDoc(adminDocRef, { lastLogin: serverTimestamp() }, { merge: true }).catch(() => {});
+          return { authorized: true };
+        }
+
+        return {
+          authorized: false,
+          error: 'Access denied. This account does not have active administrator privileges.',
+        };
+      } catch (err) {
+        console.error('Error verifying admin authorization in DB:', err);
+        // Fallback during bootstrap
+        if (user.uid === BOOTSTRAP_ADMIN_UID) {
+          return { authorized: true, fallback: true };
+        }
+        return {
+          authorized: false,
+          error:
+            err?.code === 'permission-denied'
+              ? 'Firestore permission denied while verifying admin access. Check deployed Firestore security rules.'
+              : 'Unable to verify administrator privileges. Please try again.',
+        };
+      }
+    })().finally(() => {
+      if (verifyPromiseRef.current.uid === user.uid) {
+        verifyPromiseRef.current = { uid: null, promise: null };
+      }
+    });
+
+    verifyPromiseRef.current = { uid: user.uid, promise };
+    return promise;
+  }, []);
+
   // ── Database-backed Admin Verification via onAuthStateChanged ──
   // Checks Firestore `/admins/{uid}` to verify authorization and status in the DB.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        try {
-          const adminDocRef = doc(db, 'admins', user.uid);
-          let adminSnap = await getDoc(adminDocRef);
+        if (pendingSignOutRef.current) {
+          setAuthChecked(true);
+          return;
+        }
 
-          // Bootstrap initial admin record in Firestore DB if it does not yet exist
-          if (!adminSnap.exists() && user.uid === BOOTSTRAP_ADMIN_UID) {
-            const initialAdminData = {
-              uid: user.uid,
-              email: user.email || 'opsynerastatintadvisory@gmail.com',
-              role: 'superadmin',
-              isActive: true,
-              createdAt: serverTimestamp(),
-              lastLogin: serverTimestamp(),
-            };
-            try {
-              await setDoc(adminDocRef, initialAdminData);
-              adminSnap = await getDoc(adminDocRef);
-            } catch (initErr) {
-              console.warn('Initial admin DB record bootstrap note:', initErr);
-            }
-          }
+        const result = await verifyAdminUser(user);
+        if (pendingSignOutRef.current) {
+          setAuthChecked(true);
+          return;
+        }
 
-          if (adminSnap.exists() && adminSnap.data()?.isActive !== false) {
-            setAdminLoggedIn(true);
-            setShowAdminLogin(false);
-            // Update lastLogin timestamp in database
-            setDoc(adminDocRef, { lastLogin: serverTimestamp() }, { merge: true }).catch(() => {});
-          } else {
-            setAdminLoggedIn(false);
-            await signOut(auth);
-          }
-        } catch (err) {
-          console.error('Error verifying admin authorization in DB:', err);
-          // Fallback during bootstrap
-          if (user.uid === BOOTSTRAP_ADMIN_UID) {
-            setAdminLoggedIn(true);
-            setShowAdminLogin(false);
-          } else {
-            setAdminLoggedIn(false);
-            await signOut(auth);
-          }
+        if (result.authorized) {
+          setAdminLoggedIn(true);
+          setShowAdminLogin(false);
+        } else {
+          setAdminLoggedIn(false);
+          await signOut(auth).catch(() => {});
         }
       } else {
         setAdminLoggedIn(false);
@@ -134,7 +178,7 @@ export default function App() {
       setAuthChecked(true);
     });
     return () => unsubscribe();
-  }, []);
+  }, [verifyAdminUser]);
 
   const handleLogoSecretClick = useCallback(() => {
     if (showAdminLogin || adminLoggedIn) return;
@@ -145,25 +189,27 @@ export default function App() {
     }
   }, [showAdminLogin, adminLoggedIn]);
 
-  const handleLoginSuccess = () => {
-    setShowAdminLogin(false);
-    setAdminLoggedIn(true);
-  };
+  const handleLoginSuccess = async (user) => {
+    const currentUser = user || auth.currentUser;
+    pendingSignOutRef.current = false;
+    const result = await verifyAdminUser(currentUser);
 
-  const handleLogout = async () => {
-    try {
-      await signOut(auth);
-    } catch (err) {
-      console.error('Sign out error:', err);
+    if (result.authorized) {
+      setShowAdminLogin(false);
+      setAdminLoggedIn(true);
+      return { authorized: true };
     }
+
     setAdminLoggedIn(false);
+    await signOut(auth).catch(() => {});
+    return { authorized: false, error: result.error };
   };
 
-  const handleViewSite = async () => {
-    await handleLogout();
-    navigate('/');
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  };
+  // Unmount AdminPanel before signing out so live Firestore listeners unsubscribe cleanly first
+  const handleLogout = useCallback(() => {
+    pendingSignOutRef.current = true;
+    setAdminLoggedIn(false);
+  }, []);
 
   return (
     <>
@@ -207,15 +253,27 @@ export default function App() {
       </AnimatePresence>
 
       {/* Admin Panel Full-Screen Overlay */}
-      <AnimatePresence>
+      <AnimatePresence
+        onExitComplete={async () => {
+          if (pendingSignOutRef.current) {
+            pendingSignOutRef.current = false;
+            try {
+              await signOut(auth);
+            } catch (err) {
+              console.error('Sign out error:', err);
+            }
+          }
+        }}
+      >
         {adminLoggedIn && (
           <motion.div
+            key="admin-panel-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            <AdminPanel onLogout={handleLogout} onViewSite={handleViewSite} />
+            <AdminPanel active={adminLoggedIn} onLogout={handleLogout} />
           </motion.div>
         )}
       </AnimatePresence>
