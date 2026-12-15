@@ -17,8 +17,11 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
           && (
-            exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-            || request.auth.uid == 'A0IdyBXXwjODn1noyaQjRiGIUQg2'
+            request.auth.uid == 'A0IdyBXXwjODn1noyaQjRiGIUQg2'
+            || (
+              exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+              && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('isActive', true) != false
+            )
           );
     }
 
