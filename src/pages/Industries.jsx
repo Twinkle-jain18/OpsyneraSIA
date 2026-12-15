@@ -14,7 +14,7 @@ export default function Industries() {
   const { industries } = useSiteData();
   const highlightedId = useHashScrollAndHighlight();
   return (
-    <main className="bg-transparent">
+    <main className="bg-transparent overflow-x-clip">
       <PageHero
         eyebrow="Sectors We Serve"
         heading="Industries We Aim to Serve"
@@ -60,7 +60,7 @@ export default function Industries() {
       {/* ── Industry Cards Grid ───────────────────────── */}
       <section className="bg-[#F5F7FA]/75 backdrop-blur-[2px] py-16 lg:py-24 border-t border-slate-200/80">
         <div className="site-container">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center items-stretch gap-6">
             {industries.map((industry, i) => {
               const Icon = iconMap[industry.icon] || Building2;
               const isHighlighted = highlightedId === industry.id || highlightedId === industry.slug;
@@ -87,7 +87,7 @@ export default function Industries() {
                         }
                       : {}
                   }
-                  className={`card-hover bg-white border rounded-2xl p-7 flex flex-col justify-between transition-all duration-500 group scroll-mt-28 relative ${
+                  className={`w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-500 group scroll-mt-28 relative ${
                     isHighlighted
                       ? 'border-[#C49A6C] ring-2 ring-[#C49A6C] bg-gradient-to-b from-[#C49A6C]/[0.08] to-white'
                       : 'border-slate-200/90 shadow-xs hover:border-[#C49A6C]'
@@ -130,7 +130,7 @@ export default function Industries() {
             })}
 
             {/* Custom Advisory Card */}
-            <div className="bg-[#071A3D] rounded-2xl p-7 text-white flex flex-col justify-between border-t-2 border-[#C49A6C] shadow-md">
+            <div className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] bg-[#071A3D] rounded-2xl p-5 sm:p-7 text-white flex flex-col justify-between border-t-2 border-[#C49A6C] shadow-md">
               <div>
                 <span className="text-xs font-black tracking-widest text-[#C49A6C] uppercase block mb-3">
                   Cross-Sector Briefing
