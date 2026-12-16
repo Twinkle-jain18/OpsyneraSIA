@@ -189,12 +189,12 @@ export default function About() {
                 viewport={{ once: true }}
                 className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-5 shadow-xs"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#071A3D] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#071A3D] flex items-center justify-center flex-shrink-0 sm:mt-0.5">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M2.5 7L5.5 10L11.5 4" stroke="#C49A6C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <p className="text-[13px] sm:text-[14px] text-slate-600 leading-relaxed">{point}</p>
+                <p className="text-[11.5px] sm:text-[14px] text-slate-600 leading-relaxed">{point}</p>
               </motion.div>
             ))}
           </div>
