@@ -223,13 +223,13 @@ export default function About() {
                 viewport={{ once: true }}
                 className="min-w-0 bg-[#071A3D] rounded-xl sm:rounded-2xl px-2 py-3 min-[375px]:p-3 sm:p-6 border-t-2 border-[#C49A6C]"
               >
-                <span className="text-[10px] font-black tracking-widest text-[#C49A6C] uppercase block mb-3">
+                <span className="text-[9px] sm:text-[10px] font-black tracking-wider sm:tracking-widest text-[#C49A6C] uppercase block mb-1.5 sm:mb-3">
                   Pillar {String(i + 1).padStart(2, '0')}
                 </span>
-                <h4 className="text-base font-extrabold text-white mb-2">
+                <h4 className="text-[10.5px] min-[375px]:text-xs sm:text-base font-extrabold text-white mb-1 sm:mb-2 leading-tight">
                   {item.title}
                 </h4>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs text-slate-400 leading-snug sm:leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
