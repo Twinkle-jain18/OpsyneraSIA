@@ -269,7 +269,7 @@ export default function Home() {
             </h2>
 
             <p className="text-[15px] sm:text-[16px] text-slate-600 leading-relaxed mb-6">
-              We are an intelligence advisory initiative designed to help businesses understand risks, evaluate information, and make informed decisions.
+              Opsynera is a Strategic Intelligence Advisory firm providing research-driven intelligence, risk assessment, and confidential advisory solutions to government bodies, public institutions, businesses, and individuals. Through strategic research, threat analysis, and due diligence, we support informed decision-making while upholding confidentiality, integrity, and professionalism.
             </p>
 
             <p className="text-[14px] text-slate-500 leading-relaxed mb-8">
