@@ -140,7 +140,7 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                   viewport={{ once: true }}
-                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#C49A6C]"
+                  className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-6 lg:p-7 shadow-xs hover:border-[#C49A6C]"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#071A3D] flex items-center justify-center mb-5 shadow-xs">
                     <Icon size={22} className="text-[#C49A6C]" strokeWidth={2} />
