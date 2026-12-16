@@ -130,7 +130,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-stretch gap-5 sm:gap-6">
+          <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-5 lg:gap-6">
             {coreValues.map((val, i) => {
               const Icon = val.Icon;
               return (
