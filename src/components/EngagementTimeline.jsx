@@ -78,8 +78,8 @@ export default function EngagementTimeline() {
               transition={{ duration: 0.3, delay: i * 0.08 + 0.2 }}
               viewport={{ once: true }}
               /* On mobile/tablet: centered downward arrow; on desktop: horizontal */
-              className="flex-shrink-0 flex items-center justify-center
-                         mx-auto my-2.5 lg:my-0 lg:mx-2
+              className="flex-shrink-0 self-center flex items-center justify-center
+                         my-2.5 lg:my-0 lg:mx-2
                          rotate-90 lg:rotate-0"
             >
               <div className="w-7 h-7 rounded-full bg-[#071A3D] flex items-center justify-center shadow-sm">
