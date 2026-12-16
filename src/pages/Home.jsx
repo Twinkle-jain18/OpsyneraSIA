@@ -128,7 +128,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.08 }}
                 className="text-[32px] sm:text-5xl lg:text-[54px] xl:text-[58px] font-extrabold text-[#071A3D] leading-[1.12] tracking-tight mb-5"
               >
-                Security Consultancy for{' '}
+                Strategic Intelligence for{' '}
                 <span className="text-[#C49A6C] inline-block">Better Decisions</span>
               </motion.h1>
 
