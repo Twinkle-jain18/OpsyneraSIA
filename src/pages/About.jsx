@@ -130,7 +130,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-stretch gap-5 sm:gap-6">
+          <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-5 lg:gap-6">
             {coreValues.map((val, i) => {
               const Icon = val.Icon;
               return (
@@ -140,15 +140,15 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                   viewport={{ once: true }}
-                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs hover:border-[#C49A6C]"
+                  className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-6 lg:p-7 shadow-xs hover:border-[#C49A6C]"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#071A3D] flex items-center justify-center mb-5 shadow-xs">
-                    <Icon size={22} className="text-[#C49A6C]" strokeWidth={2} />
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-[#071A3D] flex items-center justify-center mb-3.5 sm:mb-5 shadow-xs">
+                    <Icon size={18} className="text-[#C49A6C] sm:w-[22px] sm:h-[22px]" strokeWidth={2} />
                   </div>
-                  <h3 className="text-base font-bold text-[#071A3D] mb-2.5">
+                  <h3 className="text-sm sm:text-base font-bold text-[#071A3D] mb-1.5 sm:mb-2.5 leading-snug">
                     {val.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  <p className="text-[11.5px] sm:text-[13px] text-slate-600 leading-relaxed">
                     {val.desc}
                   </p>
                 </motion.div>
@@ -174,7 +174,7 @@ export default function About() {
           </div>
 
           {/* Commitment statements — 2-col icon list */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8 max-w-4xl mx-auto">
+          <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-5 mb-8 max-w-4xl mx-auto">
             {[
               'We aim to provide clear, structured findings while respecting confidentiality, privacy, and applicable legal requirements.',
               'We operate as an advisory service, not as a law-enforcement agency. We do not undertake unauthorized surveillance, hacking, or access to restricted information.',
@@ -187,20 +187,20 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="flex items-start gap-4 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs"
+                className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-5 shadow-xs"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#071A3D] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#071A3D] flex items-center justify-center flex-shrink-0 sm:mt-0.5">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M2.5 7L5.5 10L11.5 4" stroke="#C49A6C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <p className="text-[13px] sm:text-[14px] text-slate-600 leading-relaxed">{point}</p>
+                <p className="text-[11.5px] sm:text-[14px] text-slate-600 leading-relaxed">{point}</p>
               </motion.div>
             ))}
           </div>
 
-          {/* Three pillar cards — navy */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+          {/* Three pillar cards — navy (single 3-column row) */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-5 max-w-4xl mx-auto">
             {[
               {
                 title: 'Discretion',
@@ -221,15 +221,15 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-[#071A3D] rounded-2xl p-6 border-t-2 border-[#C49A6C]"
+                className="min-w-0 bg-[#071A3D] rounded-xl sm:rounded-2xl px-2 py-3 min-[375px]:p-3 sm:p-6 border-t-2 border-[#C49A6C]"
               >
-                <span className="text-[10px] font-black tracking-widest text-[#C49A6C] uppercase block mb-3">
+                <span className="text-[9px] sm:text-[10px] font-black tracking-wider sm:tracking-widest text-[#C49A6C] uppercase block mb-1.5 sm:mb-3">
                   Pillar {String(i + 1).padStart(2, '0')}
                 </span>
-                <h4 className="text-base font-extrabold text-white mb-2">
+                <h4 className="text-[10.5px] min-[375px]:text-xs sm:text-base font-extrabold text-white mb-1 sm:mb-2 leading-tight">
                   {item.title}
                 </h4>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs text-slate-400 leading-snug sm:leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>

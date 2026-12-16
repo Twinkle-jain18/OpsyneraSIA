@@ -128,7 +128,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.08 }}
                 className="text-[32px] sm:text-5xl lg:text-[54px] xl:text-[58px] font-extrabold text-[#071A3D] leading-[1.12] tracking-tight mb-5"
               >
-                Security Consultancy for{' '}
+                Strategic Intelligence for{' '}
                 <span className="text-[#C49A6C] inline-block">Better Decisions</span>
               </motion.h1>
 
@@ -139,7 +139,7 @@ export default function Home() {
                 transition={{ duration: 0.45, delay: 0.16 }}
                 className="text-[15px] sm:text-[16px] text-[#17233D]/80 leading-relaxed max-w-xl mb-7 sm:mb-8"
               >
-                Opsynera helps organisations assess risks, identify gaps, and plan practical security measures with confidence — from security reviews and audits to TVRA, protection planning, training, and advisory support.
+                Opsynera helps organisations assess risks, identify threats, and unlock strategic insights with confidence — through intelligence advisory, due diligence, and risk intelligence solutions.
               </motion.p>
 
               {/* CTA Buttons */}
@@ -269,7 +269,7 @@ export default function Home() {
             </h2>
 
             <p className="text-[15px] sm:text-[16px] text-slate-600 leading-relaxed mb-6">
-              We are an intelligence advisory initiative designed to help businesses understand risks, evaluate information, and make informed decisions.
+              Opsynera is a Strategic Intelligence Advisory firm providing research-driven intelligence, risk assessment, and confidential advisory solutions to government bodies, public institutions, businesses, and individuals. Through strategic research, threat analysis, and due diligence, we support informed decision-making while upholding confidentiality, integrity, and professionalism.
             </p>
 
             <p className="text-[14px] text-slate-500 leading-relaxed mb-8">
