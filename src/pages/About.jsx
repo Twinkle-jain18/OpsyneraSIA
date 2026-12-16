@@ -199,8 +199,8 @@ export default function About() {
             ))}
           </div>
 
-          {/* Three pillar cards — navy */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+          {/* Three pillar cards — navy (single 3-column row) */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-5 max-w-4xl mx-auto">
             {[
               {
                 title: 'Discretion',
@@ -221,7 +221,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-[#071A3D] rounded-2xl p-6 border-t-2 border-[#C49A6C]"
+                className="min-w-0 bg-[#071A3D] rounded-xl sm:rounded-2xl px-2 py-3 min-[375px]:p-3 sm:p-6 border-t-2 border-[#C49A6C]"
               >
                 <span className="text-[10px] font-black tracking-widest text-[#C49A6C] uppercase block mb-3">
                   Pillar {String(i + 1).padStart(2, '0')}
