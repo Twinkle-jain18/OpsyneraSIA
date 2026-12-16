@@ -187,7 +187,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 viewport={{ once: true }}
-                className="flex items-start gap-4 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs"
+                className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-5 shadow-xs"
               >
                 <div className="w-8 h-8 rounded-lg bg-[#071A3D] flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
