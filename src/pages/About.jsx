@@ -142,13 +142,13 @@ export default function About() {
                   viewport={{ once: true }}
                   className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)] card-hover bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-6 lg:p-7 shadow-xs hover:border-[#C49A6C]"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#071A3D] flex items-center justify-center mb-5 shadow-xs">
-                    <Icon size={22} className="text-[#C49A6C]" strokeWidth={2} />
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-[#071A3D] flex items-center justify-center mb-3.5 sm:mb-5 shadow-xs">
+                    <Icon size={18} className="text-[#C49A6C] sm:w-[22px] sm:h-[22px]" strokeWidth={2} />
                   </div>
-                  <h3 className="text-base font-bold text-[#071A3D] mb-2.5">
+                  <h3 className="text-sm sm:text-base font-bold text-[#071A3D] mb-1.5 sm:mb-2.5 leading-snug">
                     {val.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  <p className="text-[11.5px] sm:text-[13px] text-slate-600 leading-relaxed">
                     {val.desc}
                   </p>
                 </motion.div>
