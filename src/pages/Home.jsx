@@ -139,7 +139,7 @@ export default function Home() {
                 transition={{ duration: 0.45, delay: 0.16 }}
                 className="text-[15px] sm:text-[16px] text-[#17233D]/80 leading-relaxed max-w-xl mb-7 sm:mb-8"
               >
-                Opsynera helps organisations assess risks, identify gaps, and plan practical security measures with confidence — from security reviews and audits to TVRA, protection planning, training, and advisory support.
+                Opsynera helps organisations assess risks, identify threats, and unlock strategic insights with confidence — through intelligence advisory, due diligence, and risk intelligence solutions.
               </motion.p>
 
               {/* CTA Buttons */}
