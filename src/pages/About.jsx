@@ -174,7 +174,7 @@ export default function About() {
           </div>
 
           {/* Commitment statements — 2-col icon list */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8 max-w-4xl mx-auto">
+          <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-5 mb-8 max-w-4xl mx-auto">
             {[
               'We aim to provide clear, structured findings while respecting confidentiality, privacy, and applicable legal requirements.',
               'We operate as an advisory service, not as a law-enforcement agency. We do not undertake unauthorized surveillance, hacking, or access to restricted information.',
