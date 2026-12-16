@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 
@@ -35,15 +36,14 @@ export default function EngagementTimeline() {
        Falls back to stacked grid on mobile.                     */
     <div className="flex flex-col lg:flex-row items-stretch gap-0">
       {steps.map((step, i) => (
-        <div key={step.number} className="flex flex-col lg:flex-row items-stretch lg:items-center flex-1 min-w-0">
-
+        <Fragment key={step.number}>
           {/* ── Phase card ── */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: i * 0.08 }}
             viewport={{ once: true }}
-            className="flex-1 min-w-0 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs
+            className="lg:flex-1 min-w-0 bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs
                        hover:border-[#C49A6C] hover:shadow-md transition-all duration-200
                        flex flex-col justify-between group"
           >
@@ -87,8 +87,7 @@ export default function EngagementTimeline() {
               </div>
             </motion.div>
           )}
-
-        </div>
+        </Fragment>
       ))}
     </div>
   );
