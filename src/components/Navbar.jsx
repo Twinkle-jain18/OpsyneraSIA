@@ -24,13 +24,14 @@ const MOBILE_LINKS = [
   { to: '/about', label: 'About' },
 ];
 
-const MOBILE_DROPDOWN_LINKS = [
-  { to: '/services', label: 'Services' },
-  { to: '/industries', label: 'Industries' },
+const MOBILE_DROPDOWN_MENUS = [
+  { key: 'services', to: '/services', label: 'Services' },
+  { key: 'industries', to: '/industries', label: 'Industries' },
 ];
 
 export default function Navbar({ onLogoClick, splashDone = true, isReload = false }) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuKey, setMobileMenuKey] = useState(null);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [industriesDropdown, setIndustriesDropdown] = useState(false);
   const location = useLocation();
@@ -48,17 +49,18 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
   }, []);
 
   useEffect(() => {
+    const closeAll = () => {
+      setServicesDropdown(false);
+      setIndustriesDropdown(false);
+      setMobileMenuKey(null);
+    };
     const handleOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setServicesDropdown(false);
-        setIndustriesDropdown(false);
+        closeAll();
       }
     };
     const handleKey = (e) => {
-      if (e.key === 'Escape') {
-        setServicesDropdown(false);
-        setIndustriesDropdown(false);
-      }
+      if (e.key === 'Escape') closeAll();
     };
     document.addEventListener('pointerdown', handleOutside);
     document.addEventListener('keydown', handleKey);
@@ -69,9 +71,27 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
   }, []);
 
   useEffect(() => {
+    setMobileMenuKey(null);
     setServicesDropdown(false);
     setIndustriesDropdown(false);
   }, [location.pathname]);
+
+  const mobileDropdownItems =
+    mobileMenuKey === 'services'
+      ? services.map((s) => ({
+          key: s.id,
+          to: `/services#${s.slug}`,
+          hashId: s.slug,
+          title: s.title,
+          Icon: serviceIcons[s.id] || ShieldCheck,
+        }))
+      : industries.map((ind) => ({
+          key: ind.id,
+          to: `/industries#${ind.id}`,
+          hashId: ind.id,
+          title: ind.title,
+          Icon: industryIcons[ind.icon] || Building2,
+        }));
 
   const handleServicesEnter = () => {
     clearTimeout(servicesTimeoutRef.current);
@@ -339,11 +359,12 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
             aria-label="Mobile Navigation"
             className="no-scrollbar max-w-[1280px] mx-auto flex items-center justify-between gap-1 px-2.5 sm:px-8 py-1.5 overflow-x-auto"
           >
-            {[...MOBILE_LINKS, ...MOBILE_DROPDOWN_LINKS].map(({ to, label, end }) => (
+            {MOBILE_LINKS.map(({ to, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
+                onClick={() => setMobileMenuKey(null)}
                 className={({ isActive }) =>
                   `px-2 py-1.5 min-h-[32px] rounded-lg text-[11px] min-[390px]:text-[11.5px] whitespace-nowrap inline-flex items-center flex-shrink-0 transition-colors ${
                     isActive
@@ -356,14 +377,94 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
               </NavLink>
             ))}
 
+            {MOBILE_DROPDOWN_MENUS.map(({ key, to, label }) => {
+              const isOpen = mobileMenuKey === key;
+              const isRouteActive = location.pathname.startsWith(to);
+              return (
+                <div
+                  key={key}
+                  className={`inline-flex items-center rounded-lg flex-shrink-0 transition-colors ${
+                    isRouteActive || isOpen
+                      ? 'bg-[#071A3D] text-white shadow-xs'
+                      : 'text-[#071A3D]/85 hover:bg-slate-200/70'
+                  }`}
+                >
+                  <NavLink
+                    to={to}
+                    onClick={() => setMobileMenuKey(null)}
+                    className={({ isActive }) =>
+                      `pl-2 pr-0.5 py-1.5 min-h-[32px] text-[11px] min-[390px]:text-[11.5px] whitespace-nowrap inline-flex items-center ${
+                        isActive || isRouteActive ? 'font-bold' : 'font-semibold'
+                      }`
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${label} menu`}
+                    aria-expanded={isOpen}
+                    onClick={() => setMobileMenuKey((prev) => (prev === key ? null : key))}
+                    className="pl-0.5 pr-1.5 py-1.5 min-h-[32px] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <ChevronDown
+                      size={12}
+                      className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#C49A6C]' : ''}`}
+                    />
+                  </button>
+                </div>
+              );
+            })}
+
             <Link
               to="/contact"
+              onClick={() => setMobileMenuKey(null)}
               className="inline-flex items-center justify-center gap-1 rounded-full bg-[#C49A6C] hover:bg-[#B5895E] text-[#071A3D] font-bold px-2.5 py-1.5 min-h-[32px] text-[10.5px] min-[390px]:text-[11px] leading-none whitespace-nowrap flex-shrink-0 shadow-xs transition-colors"
             >
               <Mail size={11} className="hidden min-[390px]:inline flex-shrink-0" />
               <span>Get in Touch</span>
             </Link>
           </nav>
+
+          {/* Mobile Quick-Jump Dropdown Panels */}
+          <AnimatePresence>
+            {mobileMenuKey && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className="absolute top-full left-0 right-0 z-50 bg-white border-b border-slate-200 shadow-[0_14px_32px_rgba(7,26,61,0.14)] px-3 sm:px-6 py-2.5 max-h-[65dvh] overflow-y-auto"
+              >
+                <div className="max-w-[1280px] mx-auto">
+                  <div className="text-[10px] uppercase tracking-wider font-extrabold text-[#C49A6C] px-2 py-1 border-b border-slate-100 mb-1.5">
+                    {mobileMenuKey === 'services' ? 'Our Advisory Services' : 'Sectors We Serve'}
+                  </div>
+                  <div className="grid grid-cols-1 gap-1">
+                    {mobileDropdownItems.map(({ key, to, hashId, title, Icon }) => (
+                      <Link
+                        key={key}
+                        to={to}
+                        onClick={() => {
+                          setMobileMenuKey(null);
+                          window.dispatchEvent(new CustomEvent('hash-nav', { detail: { id: hashId } }));
+                        }}
+                        className="flex items-center justify-between gap-2.5 p-2 rounded-lg hover:bg-slate-50 active:bg-slate-100 transition-colors"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-7 h-7 rounded-md bg-[#071A3D] flex items-center justify-center flex-shrink-0">
+                            <Icon size={13} className="text-[#C49A6C]" />
+                          </div>
+                          <span className="text-xs font-bold text-[#071A3D] truncate">{title}</span>
+                        </div>
+                        <ArrowRight size={13} className="text-[#C49A6C] flex-shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </header>
     </>
