@@ -182,9 +182,9 @@ export default function Services() {
       </section>
 
       {/* ── Engagement Timeline Component ─────────────── */}
-      <section className="bg-[#F5F7FA]/75 backdrop-blur-[2px] py-16 lg:py-24 border-t border-slate-200/80">
+      <section className="bg-[#F5F7FA]/75 backdrop-blur-[2px] py-10 sm:py-14 lg:py-24 border-t border-slate-200/80">
         <div className="site-container">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-14">
             <div className="flex items-center justify-center gap-2 mb-2">
               <span className="w-7 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
               <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#071A3D] uppercase">
