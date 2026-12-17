@@ -64,10 +64,10 @@ export default function Services() {
                     : ''
                 }`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                   
-                  {/* Text Details Column (7 cols) */}
-                  <div className={`lg:col-span-7 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
+                  {/* Text Details Column (8 cols) */}
+                  <div className={`lg:col-span-8 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
                     
                     {/* Header badge */}
                     <div className="flex flex-wrap items-center gap-2.5 mb-3">
@@ -142,27 +142,27 @@ export default function Services() {
 
                   </div>
 
-                  {/* Visual Card / Side Showcase (5 cols) */}
-                  <div className={`lg:col-span-5 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
-                    <div className={`bg-[#071A3D] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-white relative overflow-hidden transition-all duration-500 ${
+                  {/* Visual Card / Side Showcase (4 cols) */}
+                  <div className={`lg:col-span-4 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
+                    <div className={`max-w-sm mx-auto lg:max-w-none bg-[#071A3D] rounded-xl sm:rounded-2xl p-4 sm:p-5 lg:p-6 text-white relative overflow-hidden transition-all duration-500 ${
                       isHighlighted ? 'ring-2 ring-[#C49A6C] shadow-[0_0_35px_rgba(196,154,108,0.45)] border-t-2 border-[#C49A6C]' : 'shadow-lg border-t-2 border-[#C49A6C]'
                     }`}>
                       <div className="absolute inset-0 dot-matrix-dark opacity-25 pointer-events-none" />
 
-                      <div className="relative z-10 flex flex-col justify-between min-h-[260px]">
+                      <div className="relative z-10 flex flex-col justify-between min-h-[150px] sm:min-h-[170px]">
                         <div>
-                          <div className="text-4xl font-black text-[#C49A6C]/30 mb-4 select-none">
+                          <div className="text-2xl sm:text-3xl font-black text-[#C49A6C]/30 mb-2 select-none">
                             {service.number}
                           </div>
-                          <h3 className="text-xl font-bold text-white mb-2">
+                          <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 leading-snug">
                             {service.title}
                           </h3>
-                          <p className="text-xs text-slate-300 leading-relaxed">
+                          <p className="text-[11.5px] sm:text-xs text-slate-300 leading-relaxed">
                             Structured analytical advisory aligned with corporate risk governance, due diligence requirements, and executive decision-making.
                           </p>
                         </div>
 
-                        <div className="pt-6 border-t border-slate-700/80 mt-6 flex items-center justify-between text-xs text-slate-400">
+                        <div className="pt-3.5 border-t border-slate-700/80 mt-4 flex items-center justify-between text-[11px] text-slate-400">
                           <span>Confidential Advisory</span>
                           <span className="text-[#C49A6C] font-bold">Defensible Insight</span>
                         </div>
@@ -173,7 +173,7 @@ export default function Services() {
                 </div>
 
                 {i < services.length - 1 && (
-                  <div className="w-full h-px bg-slate-200 mt-16 lg:mt-24" />
+                  <div className="w-full border-t-2 border-[#D4AF37] mt-12 lg:mt-16" />
                 )}
               </motion.article>
             );
@@ -182,9 +182,9 @@ export default function Services() {
       </section>
 
       {/* ── Engagement Timeline Component ─────────────── */}
-      <section className="bg-[#F5F7FA]/75 backdrop-blur-[2px] py-16 lg:py-24 border-t border-slate-200/80">
+      <section className="bg-[#F5F7FA]/75 backdrop-blur-[2px] py-10 sm:py-14 lg:py-24 border-t border-slate-200/80">
         <div className="site-container">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-14">
             <div className="flex items-center justify-center gap-2 mb-2">
               <span className="w-7 h-[3px] bg-[#C49A6C] rounded-full inline-block" />
               <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#071A3D] uppercase">

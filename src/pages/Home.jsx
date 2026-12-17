@@ -101,7 +101,7 @@ export default function Home() {
     <main className="bg-transparent overflow-x-clip">
 
       {/* ── 1. HERO SECTION ───────────────────────────────── */}
-      <section className="relative pt-[78px] sm:pt-[84px] lg:pt-[76px] pb-8 lg:pb-10 bg-transparent overflow-x-clip">
+      <section className="relative pt-[104px] md:pt-[84px] lg:pt-[76px] pb-8 lg:pb-10 bg-transparent overflow-x-clip">
         <div className="site-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-4 items-center lg:min-h-[520px]">
             

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function PageHero({ eyebrow, heading, subtitle, description }) {
   return (
-    <section className="relative z-10 bg-[#071A3D] text-white pt-[88px] pb-7 sm:pt-[92px] lg:pt-[96px] lg:pb-9 overflow-hidden border-b-2 border-[#C49A6C]/50">
+    <section className="relative z-10 bg-[#071A3D] text-white pt-[108px] pb-7 md:pt-[92px] lg:pt-[96px] lg:pb-9 overflow-hidden border-b-2 border-[#C49A6C]/50">
       <div className="site-container relative z-10">
         <div className="max-w-3xl">
 
