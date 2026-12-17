@@ -151,18 +151,18 @@ export default function Services() {
 
                       <div className="relative z-10 flex flex-col justify-between min-h-[150px] sm:min-h-[170px]">
                         <div>
-                          <div className="text-4xl font-black text-[#C49A6C]/30 mb-4 select-none">
+                          <div className="text-2xl sm:text-3xl font-black text-[#C49A6C]/30 mb-2 select-none">
                             {service.number}
                           </div>
-                          <h3 className="text-xl font-bold text-white mb-2">
+                          <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 leading-snug">
                             {service.title}
                           </h3>
-                          <p className="text-xs text-slate-300 leading-relaxed">
+                          <p className="text-[11.5px] sm:text-xs text-slate-300 leading-relaxed">
                             Structured analytical advisory aligned with corporate risk governance, due diligence requirements, and executive decision-making.
                           </p>
                         </div>
 
-                        <div className="pt-6 border-t border-slate-700/80 mt-6 flex items-center justify-between text-xs text-slate-400">
+                        <div className="pt-3.5 border-t border-slate-700/80 mt-4 flex items-center justify-between text-[11px] text-slate-400">
                           <span>Confidential Advisory</span>
                           <span className="text-[#C49A6C] font-bold">Defensible Insight</span>
                         </div>
