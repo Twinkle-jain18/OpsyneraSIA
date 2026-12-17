@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ArrowRight, Mail, ShieldCheck, Search, Globe, Zap, MapPin, BarChart2, Building2, Landmark, Monitor, Layers, Briefcase } from 'lucide-react';
+import { ChevronDown, ArrowRight, Mail, ShieldCheck, Search, Globe, Zap, MapPin, BarChart2, Building2, Landmark, Monitor, Layers, Briefcase } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import OpsyneraLogo from './OpsyneraLogo';
 import { services } from '../data/services';
@@ -19,18 +19,23 @@ const industryIcons = {
   Building2, Landmark, Monitor, Layers, Briefcase,
 };
 
+const MOBILE_LINKS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About' },
+];
+
+const MOBILE_DROPDOWN_LINKS = [
+  { to: '/services', label: 'Services' },
+  { to: '/industries', label: 'Industries' },
+];
+
 export default function Navbar({ onLogoClick, splashDone = true, isReload = false }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [industriesDropdown, setIndustriesDropdown] = useState(false);
-  const [headerHeight, setHeaderHeight] = useState(71);
   const location = useLocation();
 
   const headerRef = useRef(null);
-  const navRef = useRef(null);
   const servicesTimeoutRef = useRef(null);
   const industriesTimeoutRef = useRef(null);
   const servicesHoverOpenAtRef = useRef(0);
@@ -43,17 +48,8 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
   }, []);
 
   useEffect(() => {
-    const updateHeight = () => {
-      if (headerRef.current) setHeaderHeight(headerRef.current.offsetHeight);
-    };
-    updateHeight();
-    window.addEventListener('resize', updateHeight);
-    return () => window.removeEventListener('resize', updateHeight);
-  }, [scrolled]);
-
-  useEffect(() => {
     const handleOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
         setServicesDropdown(false);
         setIndustriesDropdown(false);
       }
@@ -62,7 +58,6 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
       if (e.key === 'Escape') {
         setServicesDropdown(false);
         setIndustriesDropdown(false);
-        setMobileOpen(false);
       }
     };
     document.addEventListener('pointerdown', handleOutside);
@@ -74,17 +69,9 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-    setMobileServicesOpen(false);
-    setMobileIndustriesOpen(false);
     setServicesDropdown(false);
     setIndustriesDropdown(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen]);
 
   const handleServicesEnter = () => {
     clearTimeout(servicesTimeoutRef.current);
@@ -109,11 +96,13 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
       <header
         ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300 ${
-          scrolled ? 'shadow-[0_4px_20px_rgba(7,26,61,0.06)] border-b border-slate-200/80 py-3' : 'border-b border-slate-100 py-3.5 sm:py-4'
+          scrolled
+            ? 'shadow-[0_4px_20px_rgba(7,26,61,0.06)] border-b border-slate-200/80 pt-2 pb-0 md:py-3'
+            : 'border-b border-slate-100 pt-2.5 pb-0 sm:pt-3 md:py-4'
         }`}
         role="banner"
       >
-        <div className="site-container flex items-center justify-between gap-2">
+        <div className="site-container flex items-center justify-between gap-2 pb-2 md:pb-0">
           
           {/* Logo & Brand Identity */}
           <Link
@@ -131,7 +120,7 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
           </Link>
 
           {/* Right Navigation & Action Container */}
-          <div ref={navRef} className="hidden md:flex items-center gap-3.5 lg:gap-8 flex-shrink-0">
+          <div className="hidden md:flex items-center gap-3.5 lg:gap-8 flex-shrink-0">
             <nav className="flex items-center gap-3.5 lg:gap-7 text-[13px] lg:text-[13.5px] font-semibold text-[#071A3D]" aria-label="Main Navigation">
             {/* Home */}
             <NavLink
@@ -342,168 +331,41 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
               Get in Touch
             </Link>
           </div>
+        </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            type="button"
-            className="md:hidden w-11 h-11 flex items-center justify-center -mr-1.5 text-[#071A3D] hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+        {/* Mobile Sub-Header Navigation Bar (< 768px) */}
+        <div className="md:hidden relative border-t border-slate-100 bg-slate-50/85">
+          <nav
+            aria-label="Mobile Navigation"
+            className="no-scrollbar max-w-[1280px] mx-auto flex items-center justify-between gap-1 px-2.5 sm:px-8 py-1.5 overflow-x-auto"
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            {[...MOBILE_LINKS, ...MOBILE_DROPDOWN_LINKS].map(({ to, label, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  `px-2 py-1.5 min-h-[32px] rounded-lg text-[11px] min-[390px]:text-[11.5px] whitespace-nowrap inline-flex items-center flex-shrink-0 transition-colors ${
+                    isActive
+                      ? 'bg-[#071A3D] text-white font-bold shadow-xs'
+                      : 'text-[#071A3D]/85 font-semibold hover:bg-slate-200/70'
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-1 rounded-full bg-[#C49A6C] hover:bg-[#B5895E] text-[#071A3D] font-bold px-2.5 py-1.5 min-h-[32px] text-[10.5px] min-[390px]:text-[11px] leading-none whitespace-nowrap flex-shrink-0 shadow-xs transition-colors"
+            >
+              <Mail size={11} className="hidden min-[390px]:inline flex-shrink-0" />
+              <span>Get in Touch</span>
+            </Link>
+          </nav>
         </div>
       </header>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
-            style={{ paddingTop: `${headerHeight}px` }}
-            onClick={() => setMobileOpen(false)}
-          >
-            <motion.div
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="bg-white border-b border-slate-200 px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex flex-col gap-1.5 shadow-2xl overflow-y-auto"
-              style={{ maxHeight: `calc(100dvh - ${headerHeight}px)` }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <NavLink
-                to="/"
-                end
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `text-base font-bold py-3 min-h-[44px] border-b border-slate-100 flex items-center justify-between ${
-                    isActive ? 'text-[#C49A6C]' : 'text-[#071A3D]'
-                  }`
-                }
-              >
-                Home
-              </NavLink>
-
-              <NavLink
-                to="/about"
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `text-base font-bold py-3 min-h-[44px] border-b border-slate-100 flex items-center justify-between ${
-                    isActive ? 'text-[#C49A6C]' : 'text-[#071A3D]'
-                  }`
-                }
-              >
-                About Us
-              </NavLink>
-
-              {/* Services Accordion */}
-              <div className="border-b border-slate-100">
-                <div className="flex items-center justify-between">
-                  <NavLink
-                    to="/services"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `flex-1 text-base font-bold py-3 min-h-[44px] flex items-center ${
-                        isActive || location.pathname.startsWith('/services') ? 'text-[#C49A6C]' : 'text-[#071A3D]'
-                      }`
-                    }
-                  >
-                    Services
-                  </NavLink>
-                  <button
-                    type="button"
-                    aria-label="Expand Services"
-                    aria-expanded={mobileServicesOpen}
-                    onClick={() => setMobileServicesOpen((v) => !v)}
-                    className="w-11 h-11 flex items-center justify-center text-[#071A3D]/70 hover:text-[#071A3D] rounded-lg"
-                  >
-                    <ChevronDown size={18} className={`transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180 text-[#C49A6C]' : ''}`} />
-                  </button>
-                </div>
-                {mobileServicesOpen && (
-                  <div className="pb-3 pl-2 flex flex-col gap-1">
-                    {services.map((s) => (
-                      <Link
-                        key={s.id}
-                        to={`/services#${s.slug}`}
-                        onClick={() => {
-                          setMobileOpen(false);
-                          window.dispatchEvent(new CustomEvent('hash-nav', { detail: { id: s.slug } }));
-                        }}
-                        className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#071A3D]/85 hover:bg-slate-50 flex items-center justify-between gap-2 min-h-[44px]"
-                      >
-                        <span>{s.title}</span>
-                        <ArrowRight size={13} className="text-[#C49A6C] flex-shrink-0" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Industries Accordion */}
-              <div className="border-b border-slate-100">
-                <div className="flex items-center justify-between">
-                  <NavLink
-                    to="/industries"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `flex-1 text-base font-bold py-3 min-h-[44px] flex items-center ${
-                        isActive || location.pathname.startsWith('/industries') ? 'text-[#C49A6C]' : 'text-[#071A3D]'
-                      }`
-                    }
-                  >
-                    Industries Served
-                  </NavLink>
-                  <button
-                    type="button"
-                    aria-label="Expand Industries"
-                    aria-expanded={mobileIndustriesOpen}
-                    onClick={() => setMobileIndustriesOpen((v) => !v)}
-                    className="w-11 h-11 flex items-center justify-center text-[#071A3D]/70 hover:text-[#071A3D] rounded-lg"
-                  >
-                    <ChevronDown size={18} className={`transition-transform duration-200 ${mobileIndustriesOpen ? 'rotate-180 text-[#C49A6C]' : ''}`} />
-                  </button>
-                </div>
-                {mobileIndustriesOpen && (
-                  <div className="pb-3 pl-2 flex flex-col gap-1">
-                    {industries.map((ind) => (
-                      <Link
-                        key={ind.id}
-                        to={`/industries#${ind.id}`}
-                        onClick={() => {
-                          setMobileOpen(false);
-                          window.dispatchEvent(new CustomEvent('hash-nav', { detail: { id: ind.id } }));
-                        }}
-                        className="py-2.5 px-3 rounded-lg text-sm font-medium text-[#071A3D]/85 hover:bg-slate-50 flex items-center justify-between gap-2 min-h-[44px]"
-                      >
-                        <span>{ind.title}</span>
-                        <ArrowRight size={13} className="text-[#C49A6C] flex-shrink-0" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="pt-4 flex flex-col gap-3">
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn-gold justify-center w-full py-3 flex items-center gap-2"
-                >
-                  <Mail size={16} />
-                  Get in Touch
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
