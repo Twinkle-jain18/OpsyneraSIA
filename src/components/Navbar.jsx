@@ -117,12 +117,12 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
         ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300 ${
           scrolled
-            ? 'shadow-[0_4px_20px_rgba(7,26,61,0.06)] border-b border-slate-200/80 pt-2 pb-0 md:py-3'
-            : 'border-b border-slate-100 pt-2.5 pb-0 sm:pt-3 md:py-4'
+            ? 'shadow-[0_4px_20px_rgba(7,26,61,0.06)] border-b border-slate-200/80 pt-1.5 pb-0 md:py-3'
+            : 'border-b border-slate-100 pt-2 pb-0 sm:pt-2.5 md:py-4'
         }`}
         role="banner"
       >
-        <div className="site-container flex items-center justify-between gap-2 pb-2 md:pb-0">
+        <div className="site-container flex items-center justify-between gap-2 pb-1.5 md:pb-0">
           
           {/* Logo & Brand Identity */}
           <Link
@@ -357,7 +357,7 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
         <div className="md:hidden relative border-t border-slate-100 bg-slate-50/85">
           <nav
             aria-label="Mobile Navigation"
-            className="no-scrollbar max-w-[1280px] mx-auto flex items-center justify-between gap-1 px-2.5 sm:px-8 py-1.5 overflow-x-auto"
+            className="no-scrollbar max-w-[1280px] mx-auto flex items-center justify-between gap-1 px-2.5 sm:px-8 py-1 overflow-x-auto"
           >
             {MOBILE_LINKS.map(({ to, label, end }) => (
               <NavLink
@@ -366,7 +366,7 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
                 end={end}
                 onClick={() => setMobileMenuKey(null)}
                 className={({ isActive }) =>
-                  `px-2 py-1.5 min-h-[32px] rounded-lg text-[11px] min-[390px]:text-[11.5px] whitespace-nowrap inline-flex items-center flex-shrink-0 transition-colors ${
+                  `px-2 py-1 min-h-[26px] rounded-md text-[10.5px] min-[390px]:text-[11px] leading-none whitespace-nowrap inline-flex items-center flex-shrink-0 transition-colors ${
                     isActive
                       ? 'bg-[#071A3D] text-white font-bold shadow-xs'
                       : 'text-[#071A3D]/85 font-semibold hover:bg-slate-200/70'
@@ -383,7 +383,7 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
               return (
                 <div
                   key={key}
-                  className={`inline-flex items-center rounded-lg flex-shrink-0 transition-colors ${
+                  className={`inline-flex items-center rounded-md flex-shrink-0 transition-colors ${
                     isRouteActive || isOpen
                       ? 'bg-[#071A3D] text-white shadow-xs'
                       : 'text-[#071A3D]/85 hover:bg-slate-200/70'
@@ -393,7 +393,7 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
                     to={to}
                     onClick={() => setMobileMenuKey(null)}
                     className={({ isActive }) =>
-                      `pl-2 pr-0.5 py-1.5 min-h-[32px] text-[11px] min-[390px]:text-[11.5px] whitespace-nowrap inline-flex items-center ${
+                      `pl-2 pr-0.5 py-1 min-h-[26px] text-[10.5px] min-[390px]:text-[11px] leading-none whitespace-nowrap inline-flex items-center ${
                         isActive || isRouteActive ? 'font-bold' : 'font-semibold'
                       }`
                     }
@@ -405,10 +405,10 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
                     aria-label={`Toggle ${label} menu`}
                     aria-expanded={isOpen}
                     onClick={() => setMobileMenuKey((prev) => (prev === key ? null : key))}
-                    className="pl-0.5 pr-1.5 py-1.5 min-h-[32px] inline-flex items-center justify-center cursor-pointer"
+                    className="pl-0.5 pr-1.5 py-1 min-h-[26px] inline-flex items-center justify-center cursor-pointer"
                   >
                     <ChevronDown
-                      size={12}
+                      size={11}
                       className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#C49A6C]' : ''}`}
                     />
                   </button>
@@ -419,9 +419,9 @@ export default function Navbar({ onLogoClick, splashDone = true, isReload = fals
             <Link
               to="/contact"
               onClick={() => setMobileMenuKey(null)}
-              className="inline-flex items-center justify-center gap-1 rounded-full bg-[#C49A6C] hover:bg-[#B5895E] text-[#071A3D] font-bold px-2.5 py-1.5 min-h-[32px] text-[10.5px] min-[390px]:text-[11px] leading-none whitespace-nowrap flex-shrink-0 shadow-xs transition-colors"
+              className="inline-flex items-center justify-center gap-1 rounded-full bg-[#C49A6C] hover:bg-[#B5895E] text-[#071A3D] font-bold px-2.5 py-1 min-h-[26px] text-[10.5px] min-[390px]:text-[11px] leading-none whitespace-nowrap flex-shrink-0 shadow-xs transition-colors"
             >
-              <Mail size={11} className="hidden min-[390px]:inline flex-shrink-0" />
+              <Mail size={10} className="hidden min-[390px]:inline flex-shrink-0" />
               <span>Get in Touch</span>
             </Link>
           </nav>
