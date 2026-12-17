@@ -173,7 +173,7 @@ export default function Services() {
                 </div>
 
                 {i < services.length - 1 && (
-                  <div className="w-full h-px bg-slate-200 mt-16 lg:mt-24" />
+                  <div className="w-full border-t-2 border-[#D4AF37] mt-12 lg:mt-16" />
                 )}
               </motion.article>
             );
