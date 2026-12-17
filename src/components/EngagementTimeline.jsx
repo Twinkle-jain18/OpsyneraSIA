@@ -85,14 +85,14 @@ export default function EngagementTimeline() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: i * 0.08 + 0.2 }}
               viewport={{ once: true }}
-              /* On mobile/tablet: centered downward arrow; on desktop: horizontal */
-              className="flex-shrink-0 self-center flex items-center justify-center
-                         my-2.5 lg:my-0 lg:mx-2
-                         rotate-90 lg:rotate-0"
+              /* On mobile/tablet: connected downward indicator; on desktop: horizontal arrow */
+              className="flex-shrink-0 self-center flex flex-col lg:flex-row items-center justify-center my-0.5 lg:my-0 lg:mx-2"
             >
-              <div className="w-7 h-7 rounded-full bg-[#071A3D] flex items-center justify-center shadow-sm">
-                <ArrowRight size={14} className="text-[#C49A6C]" />
+              <span className="w-[1.5px] h-1.5 bg-[#C49A6C]/50 lg:hidden" />
+              <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#071A3D] flex items-center justify-center shadow-sm rotate-90 lg:rotate-0">
+                <ArrowRight size={12} className="text-[#C49A6C] lg:w-[14px] lg:h-[14px]" />
               </div>
+              <span className="w-[1.5px] h-1.5 bg-[#C49A6C]/50 lg:hidden" />
             </motion.div>
           )}
         </Fragment>
