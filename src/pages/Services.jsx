@@ -64,10 +64,10 @@ export default function Services() {
                     : ''
                 }`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                   
-                  {/* Text Details Column (7 cols) */}
-                  <div className={`lg:col-span-7 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
+                  {/* Text Details Column (8 cols) */}
+                  <div className={`lg:col-span-8 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
                     
                     {/* Header badge */}
                     <div className="flex flex-wrap items-center gap-2.5 mb-3">
@@ -142,8 +142,8 @@ export default function Services() {
 
                   </div>
 
-                  {/* Visual Card / Side Showcase (5 cols) */}
-                  <div className={`lg:col-span-5 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
+                  {/* Visual Card / Side Showcase (4 cols) */}
+                  <div className={`lg:col-span-4 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
                     <div className={`bg-[#071A3D] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-white relative overflow-hidden transition-all duration-500 ${
                       isHighlighted ? 'ring-2 ring-[#C49A6C] shadow-[0_0_35px_rgba(196,154,108,0.45)] border-t-2 border-[#C49A6C]' : 'shadow-lg border-t-2 border-[#C49A6C]'
                     }`}>
