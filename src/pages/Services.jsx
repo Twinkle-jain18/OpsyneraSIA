@@ -144,12 +144,12 @@ export default function Services() {
 
                   {/* Visual Card / Side Showcase (4 cols) */}
                   <div className={`lg:col-span-4 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
-                    <div className={`bg-[#071A3D] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-white relative overflow-hidden transition-all duration-500 ${
+                    <div className={`max-w-sm mx-auto lg:max-w-none bg-[#071A3D] rounded-xl sm:rounded-2xl p-4 sm:p-5 lg:p-6 text-white relative overflow-hidden transition-all duration-500 ${
                       isHighlighted ? 'ring-2 ring-[#C49A6C] shadow-[0_0_35px_rgba(196,154,108,0.45)] border-t-2 border-[#C49A6C]' : 'shadow-lg border-t-2 border-[#C49A6C]'
                     }`}>
                       <div className="absolute inset-0 dot-matrix-dark opacity-25 pointer-events-none" />
 
-                      <div className="relative z-10 flex flex-col justify-between min-h-[260px]">
+                      <div className="relative z-10 flex flex-col justify-between min-h-[150px] sm:min-h-[170px]">
                         <div>
                           <div className="text-4xl font-black text-[#C49A6C]/30 mb-4 select-none">
                             {service.number}
